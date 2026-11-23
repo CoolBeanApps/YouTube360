@@ -1,0 +1,3 @@
+305 SABR transport and real fragment checks passed
+14 production native SABR ownership/cancellation checks passed (host API adapters)
+Independent protobuf inspection passed; 180 reconstructed 1920x1080 AVC frames and stereo AAC decoded on host. Xbox/Google live HD remains unverified.

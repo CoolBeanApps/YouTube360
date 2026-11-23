@@ -1,0 +1,110 @@
+Build the already integrated native source with your own XDK and patched Wibo:
+python3 scripts/build.py --xdk /path/to/XDK --wibo /path/to/wibo \
+  --linker /path/to/isolated/link.exe --jobs 6
+
+Do not rerun integrate.py. Keep src/ and native-source/xbmc360/youtube360/
+synchronized before compiling. Toolchain restoration notes and patch are under
+toolchain/. The current manifest has 1,843 source units across 22 projects.
+No SDK/compiler binaries are bundled in this source release.
+
+The DuktapeRuntime.cpp project entry intentionally appends /O1 /Ob0. The old
+Xbox compiler under Wibo crashes optimizing this amalgamation with /O2. The
+other translation units retain their existing optimization settings.
+Duktape's PowerPC config selects big-endian layout and uses UTC for JS local
+time conversions because the Xbox CRT lacks desktop Windows timezone APIs.
+
+Generate TV assets/XML (Pillow, CairoSVG):
+python3 scripts/assets.py
+python3 scripts/skin.py
+python3 scripts/check_ui.py
+python3 scripts/layout_preview.py
+The previews use sample data and are not console screenshots.
+
+Portable baseline and feature checks:
+g++ -O2 -std=c++03 -I vendor -I src src/YouTubeClient.cpp tests/client_test.cpp -o client-tests
+./client-tests
+g++ -O2 -std=c++03 -I vendor -I src src/YouTubeClient.cpp tests/features_test.cpp -o features-tests
+./features-tests
+
+Production decoder checks:
+g++ -O2 -std=c++03 -I vendor -I src src/DuktapeRuntime.cpp src/PlayerScript.cpp src/PlayerSource.cpp tests/player_script_test.cpp -lm -o player-script-tests
+./player-script-tests native-source/system/youtube360/
+Optional second argument: a locally downloaded public Google player JS file.
+The recorded golden results are for player cbcfbf2f, embed/ias en_US variants,
+retrieved 2026-10-24/25. Different player versions need independent golden values.
+The current helper file is a core-js stable bundle targeted to ES5 with esbuild.
+The runtime performs no external signature-solving requests. The source parser
+limits input to 3 MiB, tokens to 1.5 million and nesting to 512. JavaScript
+has a 128 MiB heap cap, 15-second load budget and 3-second transform budget.
+The interpreter has no host networking or filesystem functions exposed to JS.
+
+Production paired demuxer checks:
+g++ -O2 -std=c++03 -Wall -Wextra -I src tests/paired_test.cpp -o paired-tests
+./paired-tests
+
+Production QR generation plus independent decoding (Pillow, zxing-cpp):
+python3 tests/qr_decode.py
+LoginQR.h includes qrcodegen.c. Do not compile it again as a native source unit.
+
+TLS checks (GCC, OpenSSL executable, Python cryptography):
+python3 tests/tls_test.py
+This compiles the Xbox Mbed TLS sources/configuration with host socket, UTC
+and entropy adapters. Temporary fixture private keys stay under build/tls-host
+and are excluded from release archives.
+
+Package using the previous experimental runtime ZIP for unchanged assets:
+python3 scripts/package.py --base-runtime /path/to/YouTube360-v0.6.0-Experimental.zip
+It includes the new system/youtube360 helper and licenses, checks compiled
+source/resource hashes and native source synchronization, rejects private
+state, validates archive CRCs and publishes complete archives atomically.
+Read README.txt and validation-notes.txt for hardware and live-test limitations.
+
+0.5.0 category, counter, account-action and HD negotiation checks:
+g++ -O2 -std=c++03 -I vendor -I src src/YouTubeClient.cpp tests/upgrade_test.cpp -o upgrade-tests
+./upgrade-tests
+
+0.5.0 production asynchronous metadata task lifecycle (host threading adapters):
+python3 tests/async_test.py
+This compiles YouTubeAsync.inc unchanged. A generated build-only copy of the
+production TinyXML source selects its existing standard-IO branch, avoiding
+Xbox filesystem dependencies. No production XML parser logic is changed.
+
+Use the v0.4.0 Experimental ZIP as the new packager base. The output names are
+YouTube360-v0.7.0-Experimental.zip and YouTube360-v0.7.0-Source.zip. The source
+package contains no raw Google player responses, signed media URLs, downloaded
+Google JS, SDK tools or compiler files. New YouTubeAsync.inc/Engagement.inc and
+all client .inc dependencies are covered by the native build evidence.
+
+Explicit HD selections enforce a minimum resolution. Best available negotiates
+up to 1080p and preserves a verified lower stream if HD cannot be obtained.
+The alternate request includes the cached player signature timestamp and uses
+an ES5 sibling URL when a page advertises an _es6 script variant. The decoder
+cache schema is now 2. Full SABR/UMP delivery remains unimplemented. Do not
+claim successful HD playback from unit tests or advertised format metadata.
+
+0.6.0 native SABR/UMP and real host MP4 reconstruction tests:
+python3 tests/sabr_test.py
+Requires g++, FFmpeg and ffprobe on the host. This generates six seconds of
+1920x1080 AVC and stereo AAC, passes them through independent protobuf/UMP
+fixtures, checks production preparation and reconstructs/decodes every frame.
+It also compiles SabrNative.inc unchanged with host Windows API adapters to
+exercise ownership and cancellation. This does not verify Google or Xbox HD.
+
+Legacy fragmented-MP4 timestamp parsing:
+python3 tests/tfdt_test.py
+Exercises the exact production mov_read_tfdt function with host AVIO adapters.
+
+SABR wire reference: https://github.com/LuanRT/googlevideo (MIT).
+No runtime Node/Python, server, bridge or host decoder is used on the console.
+
+0.7.0 Google setup import, account subscriptions and timeline geometry:
+g++ -O2 -std=c++03 -I vendor -I src src/YouTubeClient.cpp tests/account_test.cpp -o account-tests
+./account-tests
+QR payloads: python3 tests/qr_decode.py (Pillow and zxing-cpp).
+UI: python3 scripts/skin.py; python3 scripts/check_ui.py; python3 scripts/layout_preview.py
+TVPlayerLayout.h supplies the shared seek-bar coordinates. Native QR start and
+polling run on background workers. No live Google client registration or
+account mutation was performed in this environment.
+
+Production native QR UI lifecycle with host Win/thread and Google-response adapters:
+python3 tests/auth_ui_test.py

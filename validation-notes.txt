@@ -1,0 +1,57 @@
+YouTube360 0.7.0 validation, 2026-10-28
+
+CURRENT STATUS
+Native code builds. Google Cloud registration did not complete: the Cloud
+console returned Site Unavailable, including after one reload. No OAuth client,
+Google consent grant, live login, live Subscribe/Unsubscribe or playlist/rating
+write was created/performed. oauth_client_registered and live-account flags
+in build-evidence.json are false. The app awaits a user-owned Google-issued
+TV OAuth JSON. GOOGLE-SETUP.txt describes registration and file import.
+This revision does not complete YouTube playback attestation or fix live HD.
+
+NEW ACCOUNT/TIMELINE VALIDATION
+- 26 Google setup/subscription/timeline checks: Google installed-client JSON
+  import, malformed/web JSON rejection, late config-file reload, unchanged
+  config preserving login, changed config clearing previous account tokens,
+  device-code request scopes, private credentials absent from UI status,
+  signed-out/read-only write gating, viewer-scoped subscription lookup,
+  idempotent subscribe/unsubscribe, insert payload, actual subscription ID
+  delete, Google 204, failures not becoming success and mismatched channel
+  resources rejected. Endpoint and marker geometry is bounded/shared.
+- 10 production native QR UI lifecycle checks using host Win/thread/UI and
+  Google-response adapters. Actual SignIn/PollLogin/CancelSignIn functions and
+  AuthPoll job run unchanged: async start, pending state, QR/user-code display,
+  private device code excluded from properties, phone-approval response,
+  cancellation of stale code, retry state and thread creation failure cleanup.
+- Actual LoginQR.h output is decoded by zxing-cpp for two returned Google URL
+  forms, including a complete verification URI. This is a QR-content check,
+  not a successful Google login.
+- UI XML/navigation/font/texture checks pass. Static sample player, channel,
+  account and search previews were inspected. Elapsed time ends before the
+  seek region; duration begins after it; both align to the bar centerline.
+  Previews use generated/sample data, not console captures or Google accounts.
+
+REGRESSION CHECKS
+292 client/controller checks, 39 catalog/adaptive/SponsorBlock checks,
+36 category/action/count/HD negotiation checks and ten async lifecycle checks
+pass with the current client. SABR real-fragment reconstruction and production
+native ownership tests also pass: all 180 generated full-HD AVC frames plus
+AAC decode on the host. Seven production MP4 timestamp checks pass. Prior
+paired-demux/TLS/player-script results are retained as historical evidence.
+These checks do not establish hardware/controller or Google media behavior.
+
+NATIVE BUILD/PACKAGING
+The full 1,843-unit, 22-project PowerPC build compiles and links. Native-source
+copies of src/* are byte-identical. Source/resource hashes and actual XEX hash
+are in build-evidence.json. The package script validates hashes and ZIP CRCs,
+includes the updated account/channel/player resources and GOOGLE-SETUP.txt,
+and excludes real Google setup/account/history/cache files and SDK binaries.
+The configuration import never sends JSON through an internal URL or log.
+Playback and account connections remain direct native HTTPS with no bridge.
+
+UNCHANGED HD LIMITS
+v0.6.0's experimental SABR reader remains. Compatible target: H.264 AVC up to
+1920x1080/30 and stereo AAC-LC. No proof-of-origin/attestation step, VP9/AV1,
+4K or 1080p60 support was added. Account OAuth does not create a signed-in
+YouTube playback session or independently authorize high-quality streaming.
+A real console/account test is still required after configuration is imported.

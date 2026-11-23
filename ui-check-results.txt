@@ -1,0 +1,12 @@
+Home.xml: 98 unique controls; all navigation targets, font roles and TV textures resolve.
+JellyfinLoading.xml: 0 unique controls; all navigation targets, font roles and TV textures resolve.
+JellyfinControls.xml: 13 unique controls; all navigation targets, font roles and TV textures resolve.
+YouTubeComments.xml: 5 unique controls; all navigation targets, font roles and TV textures resolve.
+JellyfinDebug.xml: 0 unique controls; all navigation targets, font roles and TV textures resolve.
+VideoFullScreen.xml: 6 unique controls; all navigation targets, font roles and TV textures resolve.
+DialogOK.xml: 5 unique controls; all navigation targets, font roles and TV textures resolve.
+DialogSelect.xml: 5 unique controls; all navigation targets, font roles and TV textures resolve.
+DialogKeyboard.xml: 44 unique controls; all navigation targets, font roles and TV textures resolve.
+JellyfinOptions.xml: 2 unique controls; all navigation targets, font roles and TV textures resolve.
+QWERTY keyboard, literal numeric keys, footer-only shortcuts, spinner-only loader and player action controls validate.
+TV textures and logo-only splash PNGs are valid.

@@ -1,0 +1,2 @@
+Current player: 1865256 source bytes; 1835766 prepared bytes; 14873457 peak JavaScript heap bytes
+19 player source, decoder and execution-limit checks passed

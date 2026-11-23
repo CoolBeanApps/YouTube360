@@ -1,0 +1,11 @@
+Original Xbox 360 YouTube upload inspection
+
+Input: 423607D3.zip
+SHA256: ba83727ae566928309196203a62f4ba6331f7528438527a2f48e1966eadce2b2
+The upload contains an installed LIVE/SVOD package and a separate LIVE title-update container. The installed package was extracted read-only for inspection, yielding 435 files. The title update was identified but was not patched or executed.
+
+The installed package includes a compiled default.xex (10305536 bytes), playready.xex, speech/localization modules, a cursor sprite, fonts, and ICU/localization data. File extension counts: {'(none)': 14, '.xex': 2, '.png': 10, '.pak': 1, '.smp': 14, '.am': 14, '.lxa': 28, '.ini': 14, '.phn': 14, '.wwd': 14, '.cw': 14, '.glsl': 7, '.xlb': 41, '.html': 5, '.js': 1, '.css': 1, '.folder': 1, '.ttf': 23, '.txt': 1, '.icu': 5, '.res': 198, '.nrm': 4, '.cfu': 1, '.brk': 7, '.ctd': 1}.
+
+It is a binary distribution, not an editable application project. No directly reusable JavaScript, HTML, or C++ UI source was found in the extracted files. The working 0.2.0 native client was retained as the implementation base. No borrowed client IDs, account credentials, executable modules, or original-package assets were embedded into this update. Existing UI geometry and playback were improved in the current native source instead.
+
+SVOD offset/directory interpretation was checked against Xenia primary source: https://github.com/xenia-project/xenia/blob/master/src/xenia/vfs/devices/stfs_container_device.cc

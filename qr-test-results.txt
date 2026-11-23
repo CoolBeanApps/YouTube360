@@ -1,0 +1,4 @@
+Local QR generation and input bounds passed; decode the two generated BMP files independently.
+QR 0: independently decoded URL matches exactly.
+QR 1: independently decoded URL matches exactly.
+2 QR decode checks passed.

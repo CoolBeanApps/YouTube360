@@ -1,0 +1,281 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window id="2005">
+  <controls>
+    <control type="image" id="100">
+      <posx>30</posx>
+      <posy>26</posy>
+      <width>1220</width>
+      <height>160</height>
+      <texture colordiffuse="e0101017">jf-white.png</texture>
+    </control>
+    <control type="label" id="10">
+      <posx>54</posx>
+      <posy>40</posy>
+      <width>1170</width>
+      <height>36</height>
+      <label />
+      <font>font12</font>
+      <textcolor>white</textcolor>
+    </control>
+    <control type="label" id="11">
+      <posx>54</posx>
+      <posy>82</posy>
+      <width>1170</width>
+      <height>36</height>
+      <label />
+      <font>font12</font>
+      <textcolor>white</textcolor>
+    </control>
+    <control type="label" id="12">
+      <posx>54</posx>
+      <posy>124</posy>
+      <width>1170</width>
+      <height>36</height>
+      <label />
+      <font>font12</font>
+      <textcolor>white</textcolor>
+    </control>
+    <control type="group" id="9500">
+      <visible>StringCompare(Window(FullscreenVideo).Property(jf.buffering),1)</visible>
+      <control type="image">
+        <posx>600</posx>
+        <posy>320</posy>
+        <width>80</width>
+        <height>80</height>
+        <texture colordiffuse="$INFO[Window(Home).Property(jf.accent)]">yt-spinner.png</texture>
+        <animation effect="rotate" start="0" end="360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
+      </control>
+    </control>
+    <control type="group">
+      <posx>0</posx>
+      <posy>0</posy>
+      <width>1280</width>
+      <height>720</height>
+      <visible>!Window.IsVisible(13703) + !Window.IsVisible(13704) + !IsEmpty(Window(Home).Property(jf.caption)) + !Window.IsVisible(13700) + !Window.IsVisible(13702)</visible>
+      <control type="image">
+        <posx>168</posx>
+        <posy>604</posy>
+        <width>944</width>
+        <height>88</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionStyle),box)</visible>
+        <texture colordiffuse="cc000000">jf-white.png</texture>
+      </control>
+      <control type="textbox">
+        <posx>184</posx>
+        <posy>608</posy>
+        <width>912</width>
+        <height>80</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionSize),small)</visible>
+        <label>$INFO[Window(Home).Property(jf.caption)]</label>
+        <font>captionSmall</font>
+        <textcolor>$INFO[Window(Home).Property(jf.captionColor)]</textcolor>
+        <shadowcolor>ff000000</shadowcolor>
+        <align>center</align>
+        <autoscroll>false</autoscroll>
+      </control>
+      <control type="textbox">
+        <posx>184</posx>
+        <posy>608</posy>
+        <width>912</width>
+        <height>80</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionSize),medium)</visible>
+        <label>$INFO[Window(Home).Property(jf.caption)]</label>
+        <font>captionMedium</font>
+        <textcolor>$INFO[Window(Home).Property(jf.captionColor)]</textcolor>
+        <shadowcolor>ff000000</shadowcolor>
+        <align>center</align>
+        <autoscroll>false</autoscroll>
+      </control>
+      <control type="textbox">
+        <posx>184</posx>
+        <posy>608</posy>
+        <width>912</width>
+        <height>80</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionSize),large)</visible>
+        <label>$INFO[Window(Home).Property(jf.caption)]</label>
+        <font>captionLarge</font>
+        <textcolor>$INFO[Window(Home).Property(jf.captionColor)]</textcolor>
+        <shadowcolor>ff000000</shadowcolor>
+        <align>center</align>
+        <autoscroll>false</autoscroll>
+      </control>
+    </control>
+    <control type="group">
+      <posx>0</posx>
+      <posy>0</posy>
+      <width>1280</width>
+      <height>720</height>
+      <visible>!Window.IsVisible(13703) + !Window.IsVisible(13704) + !IsEmpty(Window(Home).Property(jf.caption)) + Window.IsVisible(13700)</visible>
+      <control type="image">
+        <posx>168</posx>
+        <posy>388.0</posy>
+        <width>944</width>
+        <height>88</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionStyle),box)</visible>
+        <texture colordiffuse="cc000000">jf-white.png</texture>
+      </control>
+      <control type="textbox">
+        <posx>184</posx>
+        <posy>392.0</posy>
+        <width>912</width>
+        <height>80</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionSize),small)</visible>
+        <label>$INFO[Window(Home).Property(jf.caption)]</label>
+        <font>captionSmall</font>
+        <textcolor>$INFO[Window(Home).Property(jf.captionColor)]</textcolor>
+        <shadowcolor>ff000000</shadowcolor>
+        <align>center</align>
+        <autoscroll>false</autoscroll>
+      </control>
+      <control type="textbox">
+        <posx>184</posx>
+        <posy>392.0</posy>
+        <width>912</width>
+        <height>80</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionSize),medium)</visible>
+        <label>$INFO[Window(Home).Property(jf.caption)]</label>
+        <font>captionMedium</font>
+        <textcolor>$INFO[Window(Home).Property(jf.captionColor)]</textcolor>
+        <shadowcolor>ff000000</shadowcolor>
+        <align>center</align>
+        <autoscroll>false</autoscroll>
+      </control>
+      <control type="textbox">
+        <posx>184</posx>
+        <posy>392.0</posy>
+        <width>912</width>
+        <height>80</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionSize),large)</visible>
+        <label>$INFO[Window(Home).Property(jf.caption)]</label>
+        <font>captionLarge</font>
+        <textcolor>$INFO[Window(Home).Property(jf.captionColor)]</textcolor>
+        <shadowcolor>ff000000</shadowcolor>
+        <align>center</align>
+        <autoscroll>false</autoscroll>
+      </control>
+    </control>
+    <control type="group">
+      <posx>0</posx>
+      <posy>0</posy>
+      <width>1280</width>
+      <height>720</height>
+      <visible>!Window.IsVisible(13703) + !Window.IsVisible(13704) + !IsEmpty(Window(Home).Property(jf.caption)) + Window.IsVisible(13702)</visible>
+      <control type="image">
+        <posx>168</posx>
+        <posy>132.0</posy>
+        <width>944</width>
+        <height>88</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionStyle),box)</visible>
+        <texture colordiffuse="cc000000">jf-white.png</texture>
+      </control>
+      <control type="textbox">
+        <posx>184</posx>
+        <posy>136.0</posy>
+        <width>912</width>
+        <height>80</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionSize),small)</visible>
+        <label>$INFO[Window(Home).Property(jf.caption)]</label>
+        <font>captionSmall</font>
+        <textcolor>$INFO[Window(Home).Property(jf.captionColor)]</textcolor>
+        <shadowcolor>ff000000</shadowcolor>
+        <align>center</align>
+        <autoscroll>false</autoscroll>
+      </control>
+      <control type="textbox">
+        <posx>184</posx>
+        <posy>136.0</posy>
+        <width>912</width>
+        <height>80</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionSize),medium)</visible>
+        <label>$INFO[Window(Home).Property(jf.caption)]</label>
+        <font>captionMedium</font>
+        <textcolor>$INFO[Window(Home).Property(jf.captionColor)]</textcolor>
+        <shadowcolor>ff000000</shadowcolor>
+        <align>center</align>
+        <autoscroll>false</autoscroll>
+      </control>
+      <control type="textbox">
+        <posx>184</posx>
+        <posy>136.0</posy>
+        <width>912</width>
+        <height>80</height>
+        <visible>StringCompare(Window(Home).Property(jf.captionSize),large)</visible>
+        <label>$INFO[Window(Home).Property(jf.caption)]</label>
+        <font>captionLarge</font>
+        <textcolor>$INFO[Window(Home).Property(jf.captionColor)]</textcolor>
+        <shadowcolor>ff000000</shadowcolor>
+        <align>center</align>
+        <autoscroll>false</autoscroll>
+      </control>
+    </control>
+    <control type="group" id="670">
+      <visible>StringCompare(Window(Home).Property(jf.ratingVisible),1)</visible>
+      <control type="image">
+        <posx>0</posx>
+        <posy>78</posy>
+        <width>338</width>
+        <height>70</height>
+        <texture colordiffuse="99000000">jf-white.png</texture>
+      </control>
+      <control type="image">
+        <posx>0</posx>
+        <posy>78</posy>
+        <width>5</width>
+        <height>70</height>
+        <texture colordiffuse="$INFO[Window(Home).Property(jf.accent)]">jf-white.png</texture>
+      </control>
+      <control type="label">
+        <posx>36</posx>
+        <posy>90</posy>
+        <width>290</width>
+        <height>46</height>
+        <label>Rating  $INFO[Window(Home).Property(jf.playrating)]</label>
+        <font>fontAction</font>
+        <textcolor>fff4f4f7</textcolor>
+        <shadowcolor>b0000000</shadowcolor>
+        <aligny>center</aligny>
+      </control>
+      <animation effect="slide" start="-350,0" end="0,0" time="450" tween="cubic" easing="out">Visible</animation>
+      <animation effect="fade" start="0" end="100" time="350">Visible</animation>
+      <animation effect="fade" start="100" end="0" time="350">Hidden</animation>
+    </control>
+    <control type="group">
+      <visible>StringCompare(Window(Home).Property(jf.seekback),1)</visible>
+      <animation effect="fade" start="0" end="100" time="60">Visible</animation>
+      <animation effect="fade" start="100" end="0" time="100">Hidden</animation>
+      <control type="image">
+        <posx>334</posx>
+        <posy>314</posy>
+        <width>96</width>
+        <height>96</height>
+        <texture>yt-circle-shade.png</texture>
+      </control>
+      <control type="image">
+        <posx>350</posx>
+        <posy>330</posy>
+        <width>64</width>
+        <height>64</height>
+        <texture>yt-back10-white.png</texture>
+      </control>
+    </control>
+    <control type="group">
+      <visible>StringCompare(Window(Home).Property(jf.seekforward),1)</visible>
+      <animation effect="fade" start="0" end="100" time="60">Visible</animation>
+      <animation effect="fade" start="100" end="0" time="100">Hidden</animation>
+      <control type="image">
+        <posx>850</posx>
+        <posy>314</posy>
+        <width>96</width>
+        <height>96</height>
+        <texture>yt-circle-shade.png</texture>
+      </control>
+      <control type="image">
+        <posx>866</posx>
+        <posy>330</posy>
+        <width>64</width>
+        <height>64</height>
+        <texture>yt-forward10-white.png</texture>
+      </control>
+    </control>
+  </controls>
+</window>

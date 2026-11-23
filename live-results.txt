@@ -1,0 +1,40 @@
+0.7.0 update, 2026-10-28
+No Google account was connected and no live subscription write was attempted.
+Google Cloud OAuth registration UI returned Site Unavailable in this browser;
+one reload returned the same page. No client was created. The user must supply
+a Google-issued TV OAuth JSON under their own project before QR login can be
+verified. Native QR lifecycle and account action checks use host adapters.
+No new live YouTube HD result is claimed. The prior v0.6.0 research follows.
+
+YouTube360 0.6.0 live-test status, 2026-10-27
+
+LIVE GOOGLE 1080P AND CONSOLE HD: UNVERIFIED
+A fresh ordinary anonymous VISIONOS player request for public test video
+M7lc1UVf-VE returned HTTP 200 with playability LOGIN_REQUIRED and the reason
+"Sign in to confirm you’re not a bot". No media formats were returned. The
+client descriptor came from yt-dlp release 2026.10.26, commit
+f264a6cbd1f630894da0f368df00f8aae50140e0. This descriptor was used only for
+research; it is not added to the Xbox playback request chain. No challenge was
+solved and no account credentials, alternate route around the denial, proxy,
+bridge or proof-token provider was used.
+
+A separate yt-dlp invocation failed host certificate validation. Verification
+was not disabled. Neither result is successful media retrieval.
+
+HISTORICAL RESULTS, NOT RERUN IN THIS REVISION
+The 2026-10-25 ANDROID response advertised AVC HD with SABR and no adaptive
+URLs/ciphers. A prior bounded SABR POST returned HTTP 405. An embedded player
+request returned unavailable. RYD public counters returned HTTP 200 then.
+Those results were recorded in 0.5.0; they do not establish current console
+behavior. The user's earlier console report confirms 0.4.0 playback at 360p.
+
+NEW LOCAL EVIDENCE
+The 0.6.0 SABR implementation passes independent wire-production, production
+preparation, buffering, cancellation and ownership tests. Six seconds of real
+1920x1080 generated AVC plus AAC are reconstructed and decoded on the host.
+The production legacy MP4 tfdt handler passes 32/64-bit timestamp checks.
+These tests do not establish live Google SABR acceptance or Xbox HD decoding.
+
+A fresh console debug log from an explicit 1080p/30 attempt is needed to verify
+media delivery, actual decoder resolution, performance and seeking on the
+console's network path. 4K and 1080p60 remain unsupported in this build.

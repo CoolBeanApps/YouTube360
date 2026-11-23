@@ -1,0 +1,53 @@
+Jellyfin360 0.11.0 - spacing, independent selectors and player polish
+
+XBOX APP UPDATE
+This update changes the Xbox client. Keep your working 0.10.0 bridge.
+
+1. Exit Jellyfin360 to the dashboard.
+2. Open Jellyfin360-SignIn-Update.zip. Copy the CONTENTS of
+   USB/Jellyfin360/ into the existing Jellyfin360 app folder on your Xbox
+   or USB drive. Merge folders and replace matching files.
+3. Keep jellyfin360.xml, jellyfin360-settings.xml, the saved connection
+   backup, and your theme folder. This update does not include these files.
+4. Launch default.xex. The saved server and existing preferences are retained.
+
+WHAT CHANGED
+- The artwork selector is white by default, with a 10-pixel border instead
+  of 4 pixels. Settings > Selector color changes it independently of Accent
+  color. Buttons have matching selector outlines; their fills and other
+  highlights continue to use the accent color. Music album frames are included.
+- The home hero uses smaller text and actions, with 40 pixels between the
+  action buttons and the first shelf. Shelf headings and card captions are
+  smaller. The detached Continue at timestamp has been removed.
+- Title pages have a larger heading and smaller descriptions. Play or Resume
+  is inside the same button as the play icon. Start over remains a separate
+  icon. Long descriptions keep their five-second scrolling delay, and cast
+  and crew remain accessible below the actions.
+- Search number keys display digits instead of accidentally loading translated
+  menu names. Keys have more space. X deletes and Y inserts a space; the
+  controller button badges keep their normal colors.
+- Video and music progress fills now use a transparent background texture
+  with the same source dimensions as the fill, preventing the renderer from
+  doubling its height and shifting it downward. Video duration aligns with
+  the right end of the timeline.
+- With video controls hidden, D-pad Left/Right skips back/forward 10 seconds.
+  A small directional 10 dial appears for about half a second. When controls
+  are open, D-pad navigation still reaches the timeline, quality and subtitles.
+  Select the timeline to choose a position, then press A to seek.
+- The playback rating badge says Rating followed by the actual rating. It
+  slides and fades in from the left over a 60%-opaque black background.
+- The extra selector setting has its own row; settings retain clear spacing.
+
+PLAYBACK AND SAVED DATA
+The working bridge, media URLs, decoder, replay cache and seek fallback are
+unchanged. The seek buttons call the existing seek function. Cover, Split
+and Backdrop music views are retained. Existing startup sounds, animations,
+theme images, saved server and subtitle preferences are retained.
+
+VALIDATION
+See BUILD_STATUS.md and ui-validation.json in the full source package for
+the build and host checks. The release has not been tested on a physical
+Xbox 360; native graphics and controller timing still need console testing.
+
+The full corresponding source and licenses are in Jellyfin360-Prototype.zip.
+SDK build tools are not included. The console must support unsigned homebrew.

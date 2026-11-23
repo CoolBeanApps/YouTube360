@@ -1,0 +1,639 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window type="dialog" id="3700">
+  <defaultcontrol always="true">2</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <coordinates>
+    <system>1</system>
+  </coordinates>
+  <controls>
+    <control type="image">
+      <posx>0</posx>
+      <posy>402</posy>
+      <width>1280</width>
+      <height>318</height>
+      <texture>yt-player-gradient.png</texture>
+    </control>
+    <control type="label">
+      <posx>84</posx>
+      <posy>438</posy>
+      <width>1112</width>
+      <height>45</height>
+      <label>$INFO[Window(Home).Property(jf.playtitle)]</label>
+      <font>fontHomeTitle</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <posx>84</posx>
+      <posy>494</posy>
+      <width>612</width>
+      <height>32</height>
+      <label>$INFO[Window(Home).Property(jf.playchannel)]</label>
+      <font>fontNav</font>
+      <textcolor>ffdddddd</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="20">
+      <posx>176</posx>
+      <posy>559</posy>
+      <width>928</width>
+      <height>26</height>
+      <label />
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>22</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>1</onleft>
+      <onright>3</onright>
+      <onup>8</onup>
+      <ondown>2</ondown>
+      <texturefocus border="6" colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-timeline-focus.png</texturefocus>
+      <texturenofocus>yt-transparent.png</texturenofocus>
+    </control>
+    <control type="progress" id="21">
+      <posx>176</posx>
+      <posy>570</posy>
+      <width>928</width>
+      <height>5</height>
+      <texturebg>yt-track.png</texturebg>
+      <lefttexture>yt-transparent.png</lefttexture>
+      <midtexture>yt-red.png</midtexture>
+      <righttexture>yt-transparent.png</righttexture>
+      <overlaytexture>yt-transparent.png</overlaytexture>
+      <info>Window(Home).Property(jf.playpercent)</info>
+    </control>
+    <control type="image" id="24">
+      <posx>169</posx>
+      <posy>565</posy>
+      <width>14</width>
+      <height>14</height>
+      <texture>yt-knob.png</texture>
+    </control>
+    <control type="label">
+      <posx>48</posx>
+      <posy>552</posy>
+      <width>112</width>
+      <height>42</height>
+      <label>$INFO[Window(Home).Property(jf.playelapsed)]</label>
+      <font>fontNav</font>
+      <textcolor>ffdddddd</textcolor>
+      <aligny>center</aligny>
+      <align>right</align>
+    </control>
+    <control type="label">
+      <posx>1120</posx>
+      <posy>552</posy>
+      <width>112</width>
+      <height>42</height>
+      <label>$INFO[Window(Home).Property(jf.playduration)]</label>
+      <font>fontNav</font>
+      <textcolor>ffdddddd</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="1">
+      <posx>84</posx>
+      <posy>609</posy>
+      <width>64</width>
+      <height>64</height>
+      <label />
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>0</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>7</onleft>
+      <onright>2</onright>
+      <onup>20</onup>
+      <ondown>1</ondown>
+      <align>center</align>
+      <texturefocus colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-circle-white.png</texturefocus>
+      <texturenofocus>yt-transparent.png</texturenofocus>
+    </control>
+    <control type="image">
+      <posx>96</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>!Control.HasFocus(1)</visible>
+      <texture>yt-back10-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>96</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>Control.HasFocus(1)</visible>
+      <texture>yt-back10-black.png</texture>
+    </control>
+    <control type="button" id="2">
+      <posx>164</posx>
+      <posy>609</posy>
+      <width>64</width>
+      <height>64</height>
+      <label />
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>0</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>1</onleft>
+      <onright>3</onright>
+      <onup>20</onup>
+      <ondown>2</ondown>
+      <align>center</align>
+      <texturefocus colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-circle-white.png</texturefocus>
+      <texturenofocus>yt-transparent.png</texturenofocus>
+    </control>
+    <control type="image">
+      <posx>176</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>!Control.HasFocus(2) + StringCompare(Window(Home).Property(jf.paused),1)</visible>
+      <texture>yt-play-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>176</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>!Control.HasFocus(2) + !StringCompare(Window(Home).Property(jf.paused),1)</visible>
+      <texture>yt-pause-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>176</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>Control.HasFocus(2) + StringCompare(Window(Home).Property(jf.paused),1)</visible>
+      <texture>yt-play-black.png</texture>
+    </control>
+    <control type="image">
+      <posx>176</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>Control.HasFocus(2) + !StringCompare(Window(Home).Property(jf.paused),1)</visible>
+      <texture>yt-pause-black.png</texture>
+    </control>
+    <control type="button" id="3">
+      <posx>244</posx>
+      <posy>609</posy>
+      <width>64</width>
+      <height>64</height>
+      <label />
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>0</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>2</onleft>
+      <onright>4</onright>
+      <onup>20</onup>
+      <ondown>3</ondown>
+      <align>center</align>
+      <texturefocus colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-circle-white.png</texturefocus>
+      <texturenofocus>yt-transparent.png</texturenofocus>
+    </control>
+    <control type="image">
+      <posx>256</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>!Control.HasFocus(3)</visible>
+      <texture>yt-forward10-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>256</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>Control.HasFocus(3)</visible>
+      <texture>yt-forward10-black.png</texture>
+    </control>
+    <control type="button" id="4">
+      <posx>324</posx>
+      <posy>609</posy>
+      <width>64</width>
+      <height>64</height>
+      <visible>StringCompare(Window(Home).Property(jf.hasnext),1)</visible>
+      <label />
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>0</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>3</onleft>
+      <onright>5</onright>
+      <onup>20</onup>
+      <ondown>4</ondown>
+      <align>center</align>
+      <texturefocus colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-circle-white.png</texturefocus>
+      <texturenofocus>yt-transparent.png</texturenofocus>
+    </control>
+    <control type="image">
+      <posx>336</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>!Control.HasFocus(4) + StringCompare(Window(Home).Property(jf.hasnext),1)</visible>
+      <texture>yt-next-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>336</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>Control.HasFocus(4) + StringCompare(Window(Home).Property(jf.hasnext),1)</visible>
+      <texture>yt-next-black.png</texture>
+    </control>
+    <control type="button" id="5">
+      <posx>930</posx>
+      <posy>609</posy>
+      <width>64</width>
+      <height>64</height>
+      <label />
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>0</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>4</onleft>
+      <onright>6</onright>
+      <onup>20</onup>
+      <ondown>5</ondown>
+      <align>center</align>
+      <texturefocus colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-circle-white.png</texturefocus>
+      <texturenofocus>yt-transparent.png</texturenofocus>
+    </control>
+    <control type="image">
+      <posx>942</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>!Control.HasFocus(5)</visible>
+      <texture>yt-settings-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>942</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>Control.HasFocus(5)</visible>
+      <texture>yt-settings-black.png</texture>
+    </control>
+    <control type="button" id="6">
+      <posx>1020</posx>
+      <posy>609</posy>
+      <width>64</width>
+      <height>64</height>
+      <label />
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>0</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>5</onleft>
+      <onright>7</onright>
+      <onup>20</onup>
+      <ondown>6</ondown>
+      <align>center</align>
+      <texturefocus colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-circle-white.png</texturefocus>
+      <texturenofocus>yt-transparent.png</texturenofocus>
+    </control>
+    <control type="image">
+      <posx>1032</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>!Control.HasFocus(6)</visible>
+      <texture>yt-captions-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>1032</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>Control.HasFocus(6)</visible>
+      <texture>yt-captions-black.png</texture>
+    </control>
+    <control type="button" id="7">
+      <posx>1110</posx>
+      <posy>609</posy>
+      <width>64</width>
+      <height>64</height>
+      <label />
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>0</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>6</onleft>
+      <onright>1</onright>
+      <onup>20</onup>
+      <ondown>7</ondown>
+      <align>center</align>
+      <texturefocus colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-circle-white.png</texturefocus>
+      <texturenofocus>yt-transparent.png</texturenofocus>
+    </control>
+    <control type="image">
+      <posx>1122</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>!Control.HasFocus(7)</visible>
+      <texture>yt-comments-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>1122</posx>
+      <posy>621</posy>
+      <width>40</width>
+      <height>40</height>
+      <visible>Control.HasFocus(7)</visible>
+      <texture>yt-comments-black.png</texture>
+    </control>
+    <control type="button" id="8">
+      <posx>730</posx>
+      <posy>494</posy>
+      <width>134</width>
+      <height>48</height>
+      <label>$INFO[Window(Home).Property(jf.likecount)]</label>
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>14</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>7</onleft>
+      <onright>9</onright>
+      <onup>20</onup>
+      <ondown>20</ondown>
+      <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-pill-white.png</texturefocus>
+      <texturenofocus border="20">yt-pill-grey.png</texturenofocus>
+    </control>
+    <control type="image">
+      <posx>826</posx>
+      <posy>504</posy>
+      <width>28</width>
+      <height>28</height>
+      <visible>!Control.HasFocus(8) + !StringCompare(Window(Home).Property(jf.ownrating),like)</visible>
+      <texture>yt-like-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>826</posx>
+      <posy>504</posy>
+      <width>28</width>
+      <height>28</height>
+      <visible>!Control.HasFocus(8) + StringCompare(Window(Home).Property(jf.ownrating),like)</visible>
+      <texture>yt-like-filled-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>826</posx>
+      <posy>504</posy>
+      <width>28</width>
+      <height>28</height>
+      <visible>Control.HasFocus(8) + !StringCompare(Window(Home).Property(jf.ownrating),like)</visible>
+      <texture>yt-like-black.png</texture>
+    </control>
+    <control type="image">
+      <posx>826</posx>
+      <posy>504</posy>
+      <width>28</width>
+      <height>28</height>
+      <visible>Control.HasFocus(8) + StringCompare(Window(Home).Property(jf.ownrating),like)</visible>
+      <texture>yt-like-filled-black.png</texture>
+    </control>
+    <control type="button" id="9">
+      <posx>878</posx>
+      <posy>494</posy>
+      <width>134</width>
+      <height>48</height>
+      <label>$INFO[Window(Home).Property(jf.dislikecount)]</label>
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>14</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>8</onleft>
+      <onright>10</onright>
+      <onup>20</onup>
+      <ondown>20</ondown>
+      <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-pill-white.png</texturefocus>
+      <texturenofocus border="20">yt-pill-grey.png</texturenofocus>
+    </control>
+    <control type="image">
+      <posx>974</posx>
+      <posy>504</posy>
+      <width>28</width>
+      <height>28</height>
+      <visible>!Control.HasFocus(9) + !StringCompare(Window(Home).Property(jf.ownrating),dislike)</visible>
+      <texture>yt-dislike-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>974</posx>
+      <posy>504</posy>
+      <width>28</width>
+      <height>28</height>
+      <visible>!Control.HasFocus(9) + StringCompare(Window(Home).Property(jf.ownrating),dislike)</visible>
+      <texture>yt-dislike-filled-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>974</posx>
+      <posy>504</posy>
+      <width>28</width>
+      <height>28</height>
+      <visible>Control.HasFocus(9) + !StringCompare(Window(Home).Property(jf.ownrating),dislike)</visible>
+      <texture>yt-dislike-black.png</texture>
+    </control>
+    <control type="image">
+      <posx>974</posx>
+      <posy>504</posy>
+      <width>28</width>
+      <height>28</height>
+      <visible>Control.HasFocus(9) + StringCompare(Window(Home).Property(jf.ownrating),dislike)</visible>
+      <texture>yt-dislike-filled-black.png</texture>
+    </control>
+    <control type="button" id="10">
+      <posx>1030</posx>
+      <posy>489</posy>
+      <width>58</width>
+      <height>58</height>
+      <label />
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>0</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>9</onleft>
+      <onright>7</onright>
+      <onup>20</onup>
+      <ondown>20</ondown>
+      <align>center</align>
+      <texturefocus colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-circle-white.png</texturefocus>
+      <texturenofocus>yt-transparent.png</texturenofocus>
+    </control>
+    <control type="image">
+      <posx>1042</posx>
+      <posy>501</posy>
+      <width>34</width>
+      <height>34</height>
+      <visible>!Control.HasFocus(10)</visible>
+      <texture>yt-save-white.png</texture>
+    </control>
+    <control type="image">
+      <posx>1042</posx>
+      <posy>501</posy>
+      <width>34</width>
+      <height>34</height>
+      <visible>Control.HasFocus(10)</visible>
+      <texture>yt-save-black.png</texture>
+    </control>
+    <control type="image">
+      <posx>1110</posx>
+      <posy>501</posy>
+      <width>34</width>
+      <height>34</height>
+      <visible>StringCompare(Window(Home).Property(jf.actionloading),1)</visible>
+      <texture>yt-spinner.png</texture>
+      <animation effect="rotate" start="0" end="360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
+    </control>
+    <control type="label">
+      <posx>794</posx>
+      <posy>620</posy>
+      <width>114</width>
+      <height>40</height>
+      <label>$INFO[Window(Home).Property(jf.playquality)]</label>
+      <font>fontSmall</font>
+      <textcolor>ffaaaaaa</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <posx>58</posx>
+      <posy>680</posy>
+      <width>116</width>
+      <height>28</height>
+      <visible>Control.HasFocus(1)</visible>
+      <label>Back 10s</label>
+      <font>fontSmall</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <posx>138</posx>
+      <posy>680</posy>
+      <width>116</width>
+      <height>28</height>
+      <visible>Control.HasFocus(2)</visible>
+      <label>Play / Pause</label>
+      <font>fontSmall</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <posx>218</posx>
+      <posy>680</posy>
+      <width>116</width>
+      <height>28</height>
+      <visible>Control.HasFocus(3)</visible>
+      <label>Forward 10s</label>
+      <font>fontSmall</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <posx>298</posx>
+      <posy>680</posy>
+      <width>116</width>
+      <height>28</height>
+      <visible>Control.HasFocus(4)</visible>
+      <label>Next</label>
+      <font>fontSmall</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <posx>904</posx>
+      <posy>680</posy>
+      <width>116</width>
+      <height>28</height>
+      <visible>Control.HasFocus(5)</visible>
+      <label>Quality</label>
+      <font>fontSmall</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <posx>994</posx>
+      <posy>680</posy>
+      <width>116</width>
+      <height>28</height>
+      <visible>Control.HasFocus(6)</visible>
+      <label>Captions</label>
+      <font>fontSmall</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <posx>1084</posx>
+      <posy>680</posy>
+      <width>116</width>
+      <height>28</height>
+      <visible>Control.HasFocus(7)</visible>
+      <label>Comments</label>
+      <font>fontSmall</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+      <align>center</align>
+    </control>
+    <control type="label">
+      <posx>424</posx>
+      <posy>677</posy>
+      <width>620</width>
+      <height>30</height>
+      <visible>!Control.HasFocus(8) + !Control.HasFocus(9) + IsEmpty(Window(Home).Property(jf.actionnotice))</visible>
+      <label>$INFO[Window(Home).Property(jf.sponsorstatus)]</label>
+      <font>fontSmall</font>
+      <textcolor>ffbbbbbb</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <posx>424</posx>
+      <posy>677</posy>
+      <width>780</width>
+      <height>30</height>
+      <visible>Control.HasFocus(8) + IsEmpty(Window(Home).Property(jf.actionnotice))</visible>
+      <label>$INFO[Window(Home).Property(jf.votesfooter)]</label>
+      <font>fontSmall</font>
+      <textcolor>ffbbbbbb</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <posx>424</posx>
+      <posy>677</posy>
+      <width>780</width>
+      <height>30</height>
+      <visible>Control.HasFocus(9) + IsEmpty(Window(Home).Property(jf.actionnotice))</visible>
+      <label>$INFO[Window(Home).Property(jf.votesfooter)]</label>
+      <font>fontSmall</font>
+      <textcolor>ffbbbbbb</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="label">
+      <posx>424</posx>
+      <posy>677</posy>
+      <width>780</width>
+      <height>30</height>
+      <visible>!IsEmpty(Window(Home).Property(jf.actionnotice))</visible>
+      <label>$INFO[Window(Home).Property(jf.actionnotice)]</label>
+      <font>fontSmall</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+    </control>
+  </controls>
+</window>

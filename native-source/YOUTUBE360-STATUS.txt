@@ -1,0 +1,108 @@
+YouTube360 0.2.0 - Xbox 360 test build
+
+This is a native homebrew client. There is no ZimaOS package, video proxy,
+MicroG component, or external bridge. It is not an official Google app.
+
+FIXES BASED ON THE XBOX TEST LOG
+The 0.1.1 log showed curl error 35 before any YouTube page was received.
+Its TLS configuration required certificate verification, but had compiled
+out certificate-file loading. As a result the supplied CA file was ignored.
+0.2.0 loads the CA bundle through a bounded, platform-independent loader.
+It also verifies certificate dates and hostnames, uses per-connection entropy
+contexts, and uses XNetRandom on Xbox. TLS failures now include the backend
+error message in the diagnostic log. Verification is not disabled.
+
+The controller translator now recognizes Backspace, Shift and Enter.
+Search uses a six-column TV alphabet/number keyboard with Space, Delete and
+Search buttons. X deletes, Y adds a space, and Start submits/retries. New
+queries cancel the previous search. Empty results cannot trap focus to the
+right of the keyboard. The separate Google setup keyboard is also retained.
+
+The UI now opens with a centered YouTube wordmark on black, then loads Home.
+It has a collapsible icon rail, category chips, larger 16:9 video shelves,
+TV-style search results, account and settings screens, and bottom playback
+controls. There is no server-selection or introductory screen. Selecting a
+video requests playback directly; Right Bumper opens its information page.
+Home connection failures offer Try again, Test connection and Settings.
+The Sign in control calls the native auth handler directly and shows a
+setup message when OAuth credentials are missing. Background FTP, HTTP,
+UPnP, weather and RSS services from the base player no longer start.
+
+WHAT WAS VERIFIED
+- 279 portable client and controller-navigation checks passed.
+- 8 tests used the Xbox TLS configuration and the production CA loader.
+  They reproduce missing-trust failure, complete verified TLS 1.2 with RSA
+  and ECDSA server certificates, and reject missing/malformed trust files,
+  incorrect hostnames and expired certificates. The bundle loads 118 roots.
+  These tests use host socket/entropy adapters, not physical Xbox hardware.
+- Generated UI control IDs, navigation links, fonts and textures validate.
+- The native PowerPC sources compile and the XEX links successfully.
+- Host live search and watch-page suggestions return metadata. Video-server
+  requests from this environment return an HTML Site Unavailable response.
+  The client rejects this response instead of passing it to the decoder.
+- This new version has NOT yet been run on a physical Xbox. Console HTTPS,
+  actual video playback, Google authorization and SponsorBlock seeks still
+  require the next hardware test. No Google account was used in host tests.
+
+INSTALL
+1. Extract the ZIP and copy the entire USB/YouTube360 folder into a NEW app
+   folder on your homebrew-capable Xbox, for example YouTube360-020.
+2. Keep the XEX, media, skins, system folder and youtube360-cacert.pem together.
+   Replacing only default.xex will not install the UI and controller changes.
+3. Launch default.xex from the new folder. The app should show the YouTube
+   logo and automatically load Home. D-pad or left stick navigates; A selects.
+4. Try Home and Search. If either fails, use Settings > Test connection, then
+   Settings > Export debug log. Share youtube360-debug.log or youtube360.log.
+5. To preserve your existing local account/config/history, copy the relevant
+   youtube360-*.json files from your prior app folder before launching.
+   These files are private and must not be included in a diagnostic upload.
+
+GOOGLE SIGN-IN
+This build needs YOUR Google Cloud OAuth client credentials. It contains no
+borrowed credentials and does not automatically provide a registered app.
+1. Enable YouTube Data API v3 in your Google Cloud project.
+2. Configure consent/test users as appropriate and create a client of type
+   TVs and Limited Input devices.
+3. Choose Account > Set up Google app, then enter the client ID and secret
+   if one was issued. Alternatively place youtube360-google.json beside XEX:
+   {"client_id":"YOUR_CLIENT_ID","client_secret":"YOUR_CLIENT_SECRET"}
+4. Choose Sign in. Approve the displayed URL/code on your phone or computer.
+   Your Google password is entered on Google's page, not on the Xbox.
+5. Read-only account requests use the YouTube Data API. Playback is guest
+   playback and does not receive your account bearer token. Signing in does
+   not establish a full YouTube TV session or bypass playback restrictions.
+
+Device-flow documentation:
+https://developers.google.com/youtube/data/guides/auth/devices
+Cloud client setup:
+https://console.cloud.google.com/apis/credentials
+
+CURRENT LIMITATIONS
+Direct combined H.264/AAC MP4 streams, capped at 720p, are required. Available
+progressive resolution may be much lower. JavaScript/signature challenges,
+separate adaptive audio/video, protected video and transcoding are unsupported.
+SponsorBlock retrieves community timestamps directly. Its actual Xbox seeks
+remain unverified. Videos without submitted segments cannot be skipped.
+Known promoted browsing cards are omitted. Reliable in-stream ad blocking has
+not been established and this build has no ad-free guarantee.
+Suggestions come from the guest watch page, with channel search as fallback.
+Personalized signed-in Home recommendations are not implemented.
+Watch history and resume are local and are not synced into Google history.
+
+LOGS AND STATE
+Logs: youtube360.log, youtube360.previous.log, youtube360-debug.log.
+State: youtube360-google.json, youtube360-account.json,
+youtube360-history.json, youtube360-preferences.json, youtube360-settings.xml.
+Account tokens are stored locally as JSON. Do not share account/config files.
+The debug export contains only the log. Signed media queries are redacted.
+
+SOURCE AND ATTRIBUTION
+TizenTube is the interface and feature reference: https://github.com/reisxd/TizenTube
+Native player: https://github.com/brentdc-nz/XBMC-360
+Recovered base upstream commit: 20658be9228c7d433300e498f4fd5804a052a275.
+The source retains its original licenses. picojson v1.3.0 retains its BSD
+license in its header. No proprietary SDK/compiler files are distributed.
+The YouTube wordmark belongs to YouTube. Its original SVG and source URL are
+included in assets/. The curl Mozilla CA bundle was retrieved 2026-10-22.
+YouTube API policies prohibit blocking YouTube advertisements:
+https://developers.google.com/youtube/terms/developer-policies

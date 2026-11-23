@@ -1,0 +1,233 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window type="dialog" id="3708">
+  <defaultcontrol always="true">70</defaultcontrol>
+  <allowoverlay>no</allowoverlay>
+  <coordinates>
+    <system>1</system>
+  </coordinates>
+  <controls>
+    <control type="image">
+      <posx>800</posx>
+      <posy>0</posy>
+      <width>480</width>
+      <height>720</height>
+      <texture>yt-comment-panel.png</texture>
+    </control>
+    <control type="label">
+      <posx>830</posx>
+      <posy>35</posy>
+      <width>400</width>
+      <height>48</height>
+      <label>Comments</label>
+      <font>fontHomeTitle</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="list" id="70">
+      <posx>820</posx>
+      <posy>104</posy>
+      <width>440</width>
+      <height>480</height>
+      <visible>!StringCompare(Window(Home).Property(jf.commentreading),1)</visible>
+      <orientation>vertical</orientation>
+      <onleft>70</onleft>
+      <onright>70</onright>
+      <onup>70</onup>
+      <ondown>71</ondown>
+      <scrolltime>180</scrolltime>
+      <preloaditems>1</preloaditems>
+      <itemlayout width="440" height="164">
+        <control type="label">
+          <posx>14</posx>
+          <posy>10</posy>
+          <width>408</width>
+          <height>30</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>fontNav</font>
+          <textcolor>fff1f1f1</textcolor>
+          <aligny>center</aligny>
+        </control>
+        <control type="label">
+          <posx>14</posx>
+          <posy>42</posy>
+          <width>408</width>
+          <height>25</height>
+          <label>$INFO[ListItem.Property(jf.commentmeta)]</label>
+          <font>fontSmall</font>
+          <textcolor>ffaaaaaa</textcolor>
+          <aligny>center</aligny>
+        </control>
+        <control type="textbox">
+          <posx>14</posx>
+          <posy>76</posy>
+          <width>408</width>
+          <height>74</height>
+          <label>$INFO[ListItem.Property(jf.commentbody)]</label>
+          <font>fontDetail</font>
+          <textcolor>fff1f1f1</textcolor>
+        </control>
+      </itemlayout>
+      <focusedlayout width="440" height="164">
+        <control type="image">
+          <posx>0</posx>
+          <posy>0</posy>
+          <width>436</width>
+          <height>158</height>
+          <texture border="12">yt-card-focus.png</texture>
+        </control>
+        <control type="label">
+          <posx>14</posx>
+          <posy>10</posy>
+          <width>408</width>
+          <height>30</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>fontNav</font>
+          <textcolor>fff1f1f1</textcolor>
+          <aligny>center</aligny>
+        </control>
+        <control type="label">
+          <posx>14</posx>
+          <posy>42</posy>
+          <width>408</width>
+          <height>25</height>
+          <label>$INFO[ListItem.Property(jf.commentmeta)]</label>
+          <font>fontSmall</font>
+          <textcolor>ffaaaaaa</textcolor>
+          <aligny>center</aligny>
+        </control>
+        <control type="textbox">
+          <posx>14</posx>
+          <posy>76</posy>
+          <width>408</width>
+          <height>74</height>
+          <label>$INFO[ListItem.Property(jf.commentbody)]</label>
+          <font>fontDetail</font>
+          <textcolor>fff1f1f1</textcolor>
+        </control>
+      </focusedlayout>
+    </control>
+    <control type="label">
+      <posx>834</posx>
+      <posy>564</posy>
+      <width>400</width>
+      <height>54</height>
+      <label>$INFO[Window(Home).Property(jf.commentsnotice)]</label>
+      <font>fontSmall</font>
+      <textcolor>ffaaaaaa</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="button" id="71">
+      <posx>834</posx>
+      <posy>626</posy>
+      <width>178</width>
+      <height>48</height>
+      <visible>!StringCompare(Window(Home).Property(jf.commentreading),1)</visible>
+      <label>$INFO[Window(Home).Property(jf.commentsmorelabel)]</label>
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>22</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>70</onleft>
+      <onright>72</onright>
+      <onup>70</onup>
+      <ondown>71</ondown>
+      <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-pill-white.png</texturefocus>
+      <texturenofocus border="20">yt-pill-grey.png</texturenofocus>
+    </control>
+    <control type="button" id="72">
+      <posx>1032</posx>
+      <posy>626</posy>
+      <width>178</width>
+      <height>48</height>
+      <visible>!StringCompare(Window(Home).Property(jf.commentreading),1)</visible>
+      <label>Close</label>
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <focusedcolor>ff0f0f0f</focusedcolor>
+      <textoffsetx>22</textoffsetx>
+      <aligny>center</aligny>
+      <onleft>71</onleft>
+      <onright>72</onright>
+      <onup>70</onup>
+      <ondown>72</ondown>
+      <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-pill-white.png</texturefocus>
+      <texturenofocus border="20">yt-pill-grey.png</texturenofocus>
+    </control>
+    <control type="group">
+      <posx>0</posx>
+      <posy>0</posy>
+      <width>1280</width>
+      <height>720</height>
+      <visible>StringCompare(Window(Home).Property(jf.commentreading),1)</visible>
+      <control type="label">
+        <posx>834</posx>
+        <posy>104</posy>
+        <width>400</width>
+        <height>40</height>
+        <label>$INFO[Window(Home).Property(jf.commentauthor)]</label>
+        <font>fontNav</font>
+        <textcolor>fff1f1f1</textcolor>
+        <aligny>center</aligny>
+      </control>
+      <control type="textbox" id="91">
+        <posx>834</posx>
+        <posy>164</posy>
+        <width>400</width>
+        <height>418</height>
+        <label>$INFO[Window(Home).Property(jf.commenttext)]</label>
+        <font>fontDetail</font>
+        <textcolor>fff1f1f1</textcolor>
+        <autoscroll>false</autoscroll>
+      </control>
+      <control type="button" id="90">
+        <posx>824</posx>
+        <posy>154</posy>
+        <width>420</width>
+        <height>446</height>
+        <label />
+        <font>fontNav</font>
+        <textcolor>fff1f1f1</textcolor>
+        <focusedcolor>ff0f0f0f</focusedcolor>
+        <textoffsetx>22</textoffsetx>
+        <aligny>center</aligny>
+        <onleft>90</onleft>
+        <onright>90</onright>
+        <onup>90</onup>
+        <ondown>90</ondown>
+        <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-card-focus.png</texturefocus>
+        <texturenofocus>yt-transparent.png</texturenofocus>
+      </control>
+      <control type="label">
+        <posx>834</posx>
+        <posy>626</posy>
+        <width>400</width>
+        <height>42</height>
+        <label>Up / Down: Scroll   B: Back</label>
+        <font>fontSmall</font>
+        <textcolor>ffaaaaaa</textcolor>
+        <aligny>center</aligny>
+      </control>
+    </control>
+    <control type="label">
+      <posx>834</posx>
+      <posy>681</posy>
+      <width>410</width>
+      <height>28</height>
+      <visible>!StringCompare(Window(Home).Property(jf.commentreading),1)</visible>
+      <label>A: Read full comment   B: Back</label>
+      <font>fontSmall</font>
+      <textcolor>ff888888</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="image">
+      <posx>984</posx>
+      <posy>296</posy>
+      <width>64</width>
+      <height>64</height>
+      <visible>StringCompare(Window(Home).Property(jf.commentsloading),1)</visible>
+      <texture>yt-spinner.png</texture>
+      <animation effect="rotate" start="0" end="360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
+    </control>
+  </controls>
+</window>

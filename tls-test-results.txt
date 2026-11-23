@@ -1,0 +1,30 @@
+PASS: bundled public CA file parses with Xbox configuration
+Trust anchors loaded: 118
+
+PASS: missing CA file rejected
+TLS failure: -0x2900 X509 - Read/write of file failed; verify flags=4294967295
+
+PASS: malformed CA file rejected
+TLS failure: -0x2180 X509 - The CRT/CRL/CSR format is invalid, e.g. different type expected; verify flags=4294967295
+
+PASS: missing trust reproduces the old verification failure
+Trust anchors loaded: 0
+TLS failure: -0x2700 X509 - Certificate verification failed, e.g. CRL, CA or signature check failed; verify flags=8
+
+PASS: production CA loader enables verified TLS 1.2
+Trust anchors loaded: 1
+TLS handshake verified: TLSv1.2 TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256
+
+PASS: incorrect server hostname rejected
+Trust anchors loaded: 1
+TLS failure: -0x2700 X509 - Certificate verification failed, e.g. CRL, CA or signature check failed; verify flags=4
+
+PASS: expired certificate rejected
+Trust anchors loaded: 1
+TLS failure: -0x2700 X509 - Certificate verification failed, e.g. CRL, CA or signature check failed; verify flags=1
+
+PASS: ECDSA server certificate and ECDHE-ECDSA cipher verified
+Trust anchors loaded: 1
+TLS handshake verified: TLSv1.2 TLS-ECDHE-ECDSA-WITH-AES-128-GCM-SHA256
+
+8 TLS configuration checks passed. Host socket/entropy adapters used; physical Xbox TLS is not yet verified.

@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window type="dialog" id="3701">
+  <allowoverlay>no</allowoverlay>
+  <coordinates>
+    <system>1</system>
+  </coordinates>
+  <controls>
+    <control type="image">
+      <posx>0</posx>
+      <posy>0</posy>
+      <width>1280</width>
+      <height>720</height>
+      <visible>!StringCompare(Window(Home).Property(jf.videorequest),1)</visible>
+      <texture>yt-background.png</texture>
+    </control>
+    <control type="image">
+      <posx>0</posx>
+      <posy>360</posy>
+      <width>1280</width>
+      <height>360</height>
+      <visible>StringCompare(Window(Home).Property(jf.videorequest),1)</visible>
+      <texture>yt-player-gradient.png</texture>
+    </control>
+    <control type="image">
+      <posx>604</posx>
+      <posy>315</posy>
+      <width>72</width>
+      <height>72</height>
+      <texture>yt-spinner.png</texture>
+      <animation effect="rotate" start="0" end="360" center="auto" time="1000" loop="true" condition="true">Conditional</animation>
+    </control>
+  </controls>
+</window>

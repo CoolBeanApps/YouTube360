@@ -1,0 +1,51 @@
+YouTube360 0.7.0: one-time Google setup
+
+No Google OAuth client was created during this revision. Google Cloud Console
+returned Site Unavailable in the available browser, including after one reload.
+The app is ready to use a TV OAuth client registered under your Google account.
+No credentials belonging to a different app or developer are included.
+
+ONE-TIME REGISTRATION
+1. In Google Cloud Console, select/create your own project.
+2. Enable YouTube Data API v3 for that project.
+3. In Google Auth Platform, configure the app's consent screen. For a personal
+   test, use Testing and add your own Google email as a test user where Google
+   requires it. Complete Google's required app/contact fields yourself.
+4. Open Clients and create an OAuth client with the application type:
+   TVs and Limited Input devices. Download the client JSON.
+   A Web application or Desktop OAuth client is not interchangeable here.
+
+CONSOLE URL
+https://console.cloud.google.com/auth/clients
+Official instructions:
+https://developers.google.com/identity/protocols/oauth2/limited-input-device
+
+ON YOUR XBOX
+1. Install the ENTIRE USB/YouTube360 folder from this revision in a new folder.
+2. Copy Google's downloaded JSON to the Xbox or USB drive. You may rename it
+   youtube360-google.json and put it beside default.xex.
+3. Open Account > Import Google setup and select that JSON file. The app saves
+   its own copy and starts requesting a QR sign-in code. No client ID or secret
+   needs to be typed with the controller. If the file was copied into the app
+   folder after launch, Sign in also reloads it without restarting the app.
+4. Scan the QR code on your phone. Google may ask you to enter the code shown
+   on screen. Sign into the desired Google account and approve access there.
+   Your Google password is never entered into YouTube360.
+5. Keep the app open. It polls Google in a background worker and saves the
+   approved account connection locally. Cancel stops the pending sign-in.
+6. Search > Channels > open a channel > Subscribe. The button shows Subscribed
+   only after Google accepts the action. Pressing it again unsubscribes.
+   A read-only grant must be reconnected with the requested account permissions.
+
+IMPORTANT DISTINCTION
+This login is for account features: subscriptions, likes and playlists. It does
+not supply YouTube's separate playback attestation proof. The reported HD
+attestation failure remains unresolved in this revision. Public 1080p playback
+and 4K are not unlocked merely by approving this QR sign-in.
+
+PRIVACY
+The app stores Google setup/account JSON locally on your Xbox. Keep those files
+private. The release archives exclude real setup, account, history and cached
+player files. Client registration or user consent has not been performed here.
+For broader distribution, Google's verification and app-policy requirements
+are separate from a private test setup.

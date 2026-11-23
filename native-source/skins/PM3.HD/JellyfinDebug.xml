@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window type="dialog" id="3707">
+  <allowoverlay>yes</allowoverlay>
+  <coordinates>
+    <system>1</system>
+  </coordinates>
+  <controls>
+    <control type="image">
+      <posx>690</posx>
+      <posy>16</posy>
+      <width>574</width>
+      <height>430</height>
+      <texture>yt-comment-panel.png</texture>
+    </control>
+    <control type="label">
+      <posx>710</posx>
+      <posy>24</posy>
+      <width>532</width>
+      <height>32</height>
+      <label>YouTube360 debug</label>
+      <font>fontNav</font>
+      <textcolor>fff1f1f1</textcolor>
+      <aligny>center</aligny>
+    </control>
+    <control type="textbox">
+      <posx>710</posx>
+      <posy>64</posy>
+      <width>532</width>
+      <height>368</height>
+      <label>$INFO[Window(Home).Property(jf.debugtext)]</label>
+      <font>fontSmall</font>
+      <textcolor>fff1f1f1</textcolor>
+    </control>
+  </controls>
+</window>

@@ -1,0 +1,1 @@
+10 asynchronous lifecycle checks passed (host thread adapters)
