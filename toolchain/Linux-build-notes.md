@@ -38,9 +38,9 @@ python3 scripts/build.py \
   --linker /absolute/path/to/isolated/link.exe --jobs 6
 ```
 
-The driver compiles 1,843 source units across 22 projects, links the application,
-runs imagexex and configures build/default.xex with its independent title ID.
-build/build.json records source/resource hashes and hardware-test status.
+The driver builds the PowerPC app and standalone update installer. It runs
+imagexex and sets the YouTube 360 title ID on both executables.
+build/build.json records source and resource hashes and hardware-test status.
 Only Release is supported by this manifest-based Linux driver.
 
 Build the linker shim statically to avoid host MinGW runtime dependencies:

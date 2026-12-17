@@ -2997,9 +2997,9 @@
       </control>
       <control type="label">
         <posx>154</posx>
-        <posy>380</posy>
+        <posy>375</posy>
         <width>650</width>
-        <height>42</height>
+        <height>38</height>
         <label>$INFO[Window(Home).Property(jf.authurl)]</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3007,9 +3007,20 @@
       </control>
       <control type="label">
         <posx>154</posx>
-        <posy>427</posy>
+        <posy>410</posy>
         <width>660</width>
-        <height>64</height>
+        <height>24</height>
+        <visible>!IsEmpty(Window(Home).Property(jf.authcode))</visible>
+        <label>Confirmation code</label>
+        <font>fontSmall</font>
+        <textcolor>ffaaaaaa</textcolor>
+        <aligny>center</aligny>
+      </control>
+      <control type="label">
+        <posx>154</posx>
+        <posy>431</posy>
+        <width>660</width>
+        <height>62</height>
         <label>$INFO[Window(Home).Property(jf.authcode)]</label>
         <font>fontHero</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3326,7 +3337,7 @@
         <posx>144</posx>
         <posy>130</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>Accent color</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3344,7 +3355,7 @@
         <posx>680</posx>
         <posy>130</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>Selector color</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3360,9 +3371,9 @@
       </control>
       <control type="button" id="1402">
         <posx>144</posx>
-        <posy>212</posy>
+        <posy>206</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>Preferred quality</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3378,9 +3389,9 @@
       </control>
       <control type="button" id="1417">
         <posx>680</posx>
-        <posy>212</posy>
+        <posy>206</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>SponsorBlock</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3396,9 +3407,9 @@
       </control>
       <control type="button" id="1405">
         <posx>144</posx>
-        <posy>294</posy>
+        <posy>282</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>Google app configuration</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3414,9 +3425,9 @@
       </control>
       <control type="button" id="1406">
         <posx>680</posx>
-        <posy>294</posy>
+        <posy>282</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>Account</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3432,9 +3443,9 @@
       </control>
       <control type="button" id="1414">
         <posx>144</posx>
-        <posy>376</posy>
+        <posy>358</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>$INFO[Window(Home).Property(jf.debugSetting)]</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3450,9 +3461,9 @@
       </control>
       <control type="button" id="1404">
         <posx>680</posx>
-        <posy>376</posy>
+        <posy>358</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>Save debug log</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3468,9 +3479,9 @@
       </control>
       <control type="button" id="1418">
         <posx>144</posx>
-        <posy>458</posy>
+        <posy>434</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>Sign out</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3486,9 +3497,9 @@
       </control>
       <control type="button" id="1407">
         <posx>680</posx>
-        <posy>458</posy>
+        <posy>434</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>Custom theme images</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3498,15 +3509,15 @@
         <onleft>1418</onleft>
         <onright>104</onright>
         <onup>1404</onup>
-        <ondown>1420</ondown>
+        <ondown>1421</ondown>
         <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-pill-white.png</texturefocus>
         <texturenofocus border="20">yt-pill-grey.png</texturenofocus>
       </control>
       <control type="button" id="1419">
         <posx>144</posx>
-        <posy>540</posy>
+        <posy>510</posy>
         <width>506</width>
-        <height>58</height>
+        <height>54</height>
         <label>Test connection</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
@@ -3514,18 +3525,18 @@
         <textoffsetx>22</textoffsetx>
         <aligny>center</aligny>
         <onleft>104</onleft>
-        <onright>1420</onright>
+        <onright>1421</onright>
         <onup>1418</onup>
-        <ondown>1419</ondown>
+        <ondown>1420</ondown>
         <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-pill-white.png</texturefocus>
         <texturenofocus border="20">yt-pill-grey.png</texturenofocus>
       </control>
-      <control type="button" id="1420">
+      <control type="button" id="1421">
         <posx>680</posx>
-        <posy>540</posy>
+        <posy>510</posy>
         <width>506</width>
-        <height>58</height>
-        <label>Exit app</label>
+        <height>54</height>
+        <label>App updates</label>
         <font>fontNav</font>
         <textcolor>fff1f1f1</textcolor>
         <focusedcolor>ff0f0f0f</focusedcolor>
@@ -3534,6 +3545,24 @@
         <onleft>1419</onleft>
         <onright>104</onright>
         <onup>1407</onup>
+        <ondown>1421</ondown>
+        <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-pill-white.png</texturefocus>
+        <texturenofocus border="20">yt-pill-grey.png</texturenofocus>
+      </control>
+      <control type="button" id="1420">
+        <posx>144</posx>
+        <posy>586</posy>
+        <width>506</width>
+        <height>54</height>
+        <label>Exit app</label>
+        <font>fontNav</font>
+        <textcolor>fff1f1f1</textcolor>
+        <focusedcolor>ff0f0f0f</focusedcolor>
+        <textoffsetx>22</textoffsetx>
+        <aligny>center</aligny>
+        <onleft>104</onleft>
+        <onright>104</onright>
+        <onup>1419</onup>
         <ondown>1420</ondown>
         <texturefocus border="20" colordiffuse="$INFO[Window(Home).Property(jf.selector)]">yt-pill-white.png</texturefocus>
         <texturenofocus border="20">yt-pill-grey.png</texturenofocus>
@@ -3543,7 +3572,7 @@
         <posy>658</posy>
         <width>980</width>
         <height>28</height>
-        <label>Unofficial Xbox 360 client. SponsorBlock uses community timestamps.</label>
+        <label>$INFO[Window(Home).Property(jf.updateStatus)]</label>
         <font>fontSmall</font>
         <textcolor>ff888888</textcolor>
         <aligny>center</aligny>

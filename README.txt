@@ -1,3 +1,15 @@
+0.8.0-dev.1
+Copy the entire YouTube360 folder to USB or internal storage and launch
+default.xex. For later developer builds, use Settings > App updates. The
+updater checks public GitHub prereleases and asks before downloading.
+
+Open Account > Get confirmation code after importing your Google setup.
+Scan the QR code or enter the displayed code at Google's verification address.
+For first-time setup, follow GOOGLE-SETUP.txt.
+
+Choose Direct MP4 in Settings > Preferred quality. Save debug log is also in Settings. This developer
+build needs testing on a physical Xbox for playback, sign-in and app updates.
+
 0.7.0 STATUS
 The app-side QR login, Google setup-file import, channel Subscribe/Unsubscribe
 and timeline layout changes are built. GOOGLE REGISTRATION IS STILL REQUIRED.

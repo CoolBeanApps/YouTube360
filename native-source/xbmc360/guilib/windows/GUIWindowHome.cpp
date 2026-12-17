@@ -10,6 +10,7 @@
 #include "youtube360/TVKeyboard.h"
 #include "youtube360/TVSearch.h"
 #include "youtube360/TVPlayerLayout.h"
+#include "youtube360/updates/UpdateNative.h"
 #include "jellyfin360/JellyfinUI.h"
 #include "jellyfin360/PlaybackTimeline.h"
 #include "jellyfin360/TVState.h"
@@ -54,6 +55,8 @@ CCriticalSection logLock;
 std::vector<std::string> debugLines;DWORD ratingUntil=0;bool musicOpen=false,introRunning=false;volatile LONG pendingNext=0;
 JF360::SeekFeedback seekFeedback;
 std::string lastPlayerError; DWORD lastErrorTime=0; volatile LONG pendingFailure=0;
+bool playbackBuffering=false;
+DWORD playbackBufferingAt=0;
 std::string T(const TiXmlElement* e,const char* name) {const TiXmlElement* v=e?e->FirstChildElement(name):NULL;return v&&v->GetText()?v->GetText():"";}
 CGUIWindowHome* HomeWindow(){return (CGUIWindowHome*)g_windowManager.GetWindow(WINDOW_HOME);}
 void Prop(const char* key,const std::string& value){CGUIWindowHome* w=HomeWindow();if(w)w->SetProperty(key,value.c_str());}
@@ -66,7 +69,8 @@ struct Preferences {
   if(!T(r,"musicView").empty())musicView=T(r,"musicView");
   loadingStatus=T(r,"loadingStatus")=="true";debugOverlay=T(r,"debugOverlay")=="true";introEnabled=T(r,"introEnabled")!="false";savedBridge=T(r,"savedBridge");savedName=T(r,"savedName");savedArtwork=T(r,"savedArtwork");
  }
-  if(quality!="360p"&&quality!="480p"&&quality!="720p"&&quality!="1080p"&&quality!="original")quality="original";
+  if(quality!="360p"&&quality!="480p"&&quality!="720p"&&quality!="1080p"&&quality!="original"&&quality!="direct-mp4")
+   quality="original";
   if(accent.size()!=8||accent.find_first_not_of("0123456789abcdefABCDEF")!=std::string::npos)accent="ffff0033";
   if(accent=="ffeb526b")accent="ffe50914";
   if(captionSize!="small"&&captionSize!="medium"&&captionSize!="large")captionSize="medium";
@@ -198,6 +202,42 @@ public:OptionsDialog():CGUIDialog(OPTIONS_WINDOW,"JellyfinOptions.xml"),m_select
  virtual bool OnMessage(CGUIMessage& msg){if(msg.GetMessage()==GUI_MSG_WINDOW_INIT){CGUIDialog::OnMessage(msg);CGUIMessage heading(GUI_MSG_LABEL_SET,GetID(),1);heading.SetLabel(m_heading.c_str());OnMessage(heading);CGUIMessage bind(GUI_MSG_LABEL_BIND,GetID(),3,m_initial,0,&m_items);CGUIDialog::OnMessage(bind);SET_CONTROL_FOCUS(3,0);return true;}if(msg.GetMessage()==GUI_MSG_CLICKED&&msg.GetSenderId()==3){if(msg.GetParam1()==ACTION_SELECT_ITEM){CGUIBaseContainer* list=(CGUIBaseContainer*)GetControl(3);int n=list?list->GetSelectedItem():-1;if(n>=0&&n<m_items.Size()){m_selected=n;Close();}}return true;}return CGUIDialog::OnMessage(msg);}
 };
 int CompactSelect(const char* heading,const std::vector<std::string>& labels,int initial){if(!g_windowManager.GetWindow(OPTIONS_WINDOW))g_windowManager.Add(new OptionsDialog());return ((OptionsDialog*)g_windowManager.GetWindow(OPTIONS_WINDOW))->Choose(heading,labels,initial);}
+void AppUpdates(){
+ const YT360::UpdateView view=YT360::GetUpdateView();
+ const bool working=view.busy||view.ready;
+ std::vector<std::string> choices;
+ choices.push_back(working?"Cancel current update":
+                  view.available?"Install version "+view.version:"Check GitHub for updates");
+ choices.push_back("Update status");
+ if(!working){
+  choices.push_back(std::string("Channel: ")+YT360::Update::ChannelLabel(view.settings.channel));
+  choices.push_back(view.settings.autoCheck?"Check on startup: On":"Check on startup: Off");
+ }
+ const std::string heading=std::string("YouTube 360 updates | ")+YT360_VERSION;
+ const int choice=CompactSelect(heading.c_str(),choices,0);
+ std::string error;
+ if(choice==0){
+  if(working)YT360::CancelUpdate();
+  else if(view.available){
+   std::vector<std::string> confirm;
+   confirm.push_back("Download and restart");
+   confirm.push_back("Cancel");
+   const std::string label="Install YouTube 360 "+view.version+"?";
+   if(CompactSelect(label.c_str(),confirm,1)==0)YT360::InstallUpdate(error);
+  }else YT360::CheckUpdates(error);
+ }else if(choice==1){
+  JF360::NoticeUI(view.status.empty()?"Updates have not been checked yet.":view.status);
+ }else if(choice==2){
+  std::vector<std::string> channels;
+  channels.push_back("Official releases");
+  channels.push_back("Developer prereleases");
+  const int selected=CompactSelect("Update channel",channels,view.settings.channel==YT360::Update::Developer?1:0);
+  if(selected>=0)YT360::SetUpdateChannel(selected==0?YT360::Update::Official:YT360::Update::Developer,error);
+ }else if(choice==3){
+  YT360::SetUpdateOptions(!view.settings.autoCheck,false,error);
+ }
+ if(!error.empty())JF360::NoticeUI(error);
+}
 bool ReadDetail(const std::string& id,Detail& out){TiXmlDocument d;std::string error;if(!JF360::Request("/v1/details.xml?id="+JF360::Encode(id),d,error)){JF360::NoticeUI(error,"A debug log is kept beside default.xex.");return false;}const TiXmlElement* r=d.RootElement();if(!r||std::string(r->Value())!="details"){JF360::NoticeUI("YouTube returned unexpected title data.");return false;}Detail v;v.id=T(r,"id");v.type=T(r,"type");v.title=T(r,"title");v.plot=T(r,"plot");v.poster=T(r,"poster");v.backdrop=T(r,"backdrop");v.next=T(r,"next");v.duration=atof(T(r,"duration").c_str());if(v.duration<=0)v.duration=atof(T(r,"runtime").c_str())*60;v.resume=atof(T(r,"resume").c_str())/10000000.0;v.credits=T(r,"credits");v.channelId=T(r,"channelId");v.channel=T(r,"channel");v.artist=T(r,"artist");v.album=T(r,"album");v.rating=T(r,"rating");v.series=T(r,"series");v.episodeHeader=v.type=="Episode"?std::string("S")+T(r,"season")+" : E"+T(r,"episode")+"  "+T(r,"episodetitle"):"";v.meta=T(r,"year")+"   "+T(r,"rating");if(atoi(T(r,"runtime").c_str())>0)v.meta+="   "+T(r,"runtime")+" min";v.meta+="   "+T(r,"genres");if(!T(r,"score").empty())v.meta+="   Rating "+T(r,"score");const TiXmlElement* subs=r->FirstChildElement("subtitles");for(const TiXmlElement* e=subs?subs->FirstChildElement("track"):NULL;e;e=e->NextSiblingElement("track")){v.subIds.push_back(atoi(e->Attribute("index")?e->Attribute("index"):"-1"));v.subLabels.push_back(e->GetText()?e->GetText():"Subtitle");v.subText.push_back(e->Attribute("text")&&std::string(e->Attribute("text"))=="true");}if(v.subIds.empty()){v.subIds.push_back(-1);v.subLabels.push_back("Off");v.subText.push_back(false);}const TiXmlElement* chapters=r->FirstChildElement("chapters");for(const TiXmlElement* e=chapters?chapters->FirstChildElement("chapter"):NULL;e&&v.chapters.size()<64;e=e->NextSiblingElement("chapter")){double at=atof(e->Attribute("start")?e->Attribute("start"):"-1");if(at>=0&&(v.duration<=0||at<v.duration)){v.chapters.push_back(at);v.chapterNames.push_back(e->Attribute("name")?e->Attribute("name"):"Chapter");}}out=v;return !v.id.empty();}
 void Play(const Detail& item,double seconds,const std::string& quality,int subtitle,bool keepVideo=false,bool recovery=false,bool retainPaused=false){
  if(item.id.empty()||changing||JF360::IsBusy())return;
@@ -214,7 +254,13 @@ void Play(const Detail& item,double seconds,const std::string& quality,int subti
  char start[64],sub[32];_snprintf(start,sizeof(start),"%.0f",seconds*10000000);_snprintf(sub,sizeof(sub),"%d",serverSubtitle);
  std::string route="/v1/prepare.xml?id="+JF360::Encode(requested.id)+"&quality="+q+"&start="+start+"&subtitle="+sub;
  TiXmlDocument doc;std::string error;JF360::CaptureLog(2,("Prepare playback: "+requested.title+" quality="+q+" position="+Clock(seconds)).c_str());
- if(!JF360::Request(route,doc,error)){changing=false;videoTransition=false;UpdatePosition();JF360::NoticeUI(error,"See youtube360.log in the app folder.");return;}
+ const DWORD prepareAt=GetTickCount();
+ const bool prepared=JF360::Request(route,doc,error);
+ CStdString prepareLog;
+ prepareLog.Format("Media preparation %s after %lu ms",prepared?"completed":"failed",
+                   static_cast<unsigned long>(GetTickCount()-prepareAt));
+ JF360::CaptureLog(prepared?2:4,prepareLog.c_str());
+ if(!prepared){changing=false;videoTransition=false;UpdatePosition();JF360::NoticeUI(error,"See youtube360.log in the app folder.");return;}
  const TiXmlElement* root=doc.RootElement();std::string stream=T(root,"url"),audio=T(root,"audio");JF360::Config config;JF360::Connection(config);
  bool sabr=YT360::SabrPair(stream,audio);
  if(!sabr&&(!YT360::MediaURL(stream)||(!audio.empty()&&!YT360::MediaURL(audio)))){changing=false;videoTransition=false;UpdatePosition();JF360::NoticeUI("YouTube returned an unsupported media address.");return;}
@@ -229,7 +275,15 @@ void Play(const Detail& item,double seconds,const std::string& quality,int subti
  if(sabr)playBase=std::atof(T(root,"startseconds").c_str());
  file.SetMimeType("video/mp4");file.m_lStartOffset=sabr?0:(long)(seconds*75);
  JF360::Busy(true,videoTransition?"Buffering...":"Loading video",25);
- playOpenedAt=GetTickCount();recoveryPosition=seconds;bool ok=g_application.PlayFile(file);JF360::Busy(false);active=ok;changing=false;videoTransition=false;
+ playbackBuffering=false;
+ playOpenedAt=GetTickCount();
+ recoveryPosition=seconds;
+ const bool ok=g_application.PlayFile(file);
+ CStdString openLog;
+ openLog.Format("Player open %s after %lu ms",ok?"completed":"failed",
+                static_cast<unsigned long>(GetTickCount()-playOpenedAt));
+ JF360::CaptureLog(ok?2:4,openLog.c_str());
+ JF360::Busy(false);active=ok;changing=false;videoTransition=false;
  if(!ok&&!audio.empty()&&!recovery&&q=="original"){JF360::CaptureLog(3,"Adaptive playback did not open. Retrying the combined 720p path once.");Play(requested,seconds,"720p",subtitle,false,true,paused);return;}
  if(ok&&paused&&g_application.m_pPlayer)g_application.m_pPlayer->Pause();
  if(ok){playOpenedAt=GetTickCount();if(!keepVideo)ratingUntil=GetTickCount()+7000;if(requested.type=="Audio"){musicOpen=true;g_windowManager.ActivateWindow(WINDOW_HOME);}else musicOpen=false;}
@@ -259,11 +313,27 @@ void Seek(double change){
  if(feedback&&active){seekFeedback.Show(change<0?-1:1,GetTickCount());UpdateSeekFeedback();}
 }
 void Quality(bool restart){
- std::vector<std::string> labels;labels.push_back("Up to 360p");labels.push_back("Up to 480p");labels.push_back("720p HD, report if unavailable");labels.push_back("1080p HD / 30 fps, report if unavailable");labels.push_back("Best available, up to 1080p / 30 fps");
- int initial=prefs.quality=="360p"?0:prefs.quality=="480p"?1:prefs.quality=="1080p"?3:prefs.quality=="original"?4:2;
+ const struct { const char* key; const char* label; } modes[]={
+  {"360p","Up to 360p"},
+  {"480p","Up to 480p"},
+  {"720p","720p HD, report if unavailable"},
+  {"1080p","1080p HD / 30 fps, report if unavailable"},
+  {"original","Best available, up to 1080p / 30 fps"},
+  {"direct-mp4","Direct MP4 (up to 360p)"}
+ };
+ const int modeCount=sizeof(modes)/sizeof(modes[0]);
+ std::vector<std::string> labels;
+ int initial=2;
+ for(int i=0;i<modeCount;++i){
+  labels.push_back(modes[i].label);
+  if(prefs.quality==modes[i].key)initial=i;
+ }
  std::string heading="Quality - now "+std::string(HomeWindow()->GetProperty("jf.playquality").c_str());
- int choice=restart?CompactSelect(heading.c_str(),labels,initial):Select("Playback quality",labels);if(choice<0||choice>4)return;
- const char* q[]={"360p","480p","720p","1080p","original"};bool changed=prefs.quality!=q[choice];prefs.quality=q[choice];prefs.Save();
+ const int choice=restart?CompactSelect(heading.c_str(),labels,initial):Select("Playback quality",labels);
+ if(choice<0||choice>=modeCount)return;
+ const bool changed=prefs.quality!=modes[choice].key;
+ prefs.quality=modes[choice].key;
+ prefs.Save();
  if(restart&&active&&changed){double at=Position();Play(playing,at,prefs.quality,playSubtitle,true);}
 }
 void Subtitles(bool restart){
@@ -392,8 +462,39 @@ void UpdateTimedText(){
 }
 void ReplaySeekFailed(const std::string& path,double seconds){CSingleLock lock(logLock);failedReplayPath=path;failedReplayAt=seconds;InterlockedExchange(&failedReplay,1);}
 bool ObserveInput(int action){if(action==ACTION_NONE)return false;bool wake=pausedIdle.Input(GetTickCount());if(wake){CGUIDialog* d=(CGUIDialog*)g_windowManager.GetWindow(ART_WINDOW);if(d)d->Close();}return wake;}
+static void TracePlaybackBuffering(){
+ IPlayer* player=g_application.m_pPlayer;
+ if(!active||changing||playing.type=="Audio"||!player){
+  playbackBuffering=false;
+  return;
+ }
+ const bool buffering=player->IsBuffering();
+ if(!buffering&&player->IsPaused()){
+  playbackBuffering=false;
+  return;
+ }
+ if(buffering==playbackBuffering)return;
+ playbackBuffering=buffering;
+
+ const DWORD now=GetTickCount();
+ CStdString event;
+ if(buffering){
+  playbackBufferingAt=now;
+  event.Format("Playback buffering at %.1f s",Position());
+ }else{
+  event.Format("Playback resumed after %lu ms at %.1f s",
+               static_cast<unsigned long>(now-playbackBufferingAt),Position());
+ }
+ double queued=0;
+ if(player->GetBufferedSeconds(queued))event.AppendFormat("; %.2f s queued",queued);
+ CStdString decoder;
+ player->GetVideoInfo(decoder);
+ decoder.Replace("\n"," ");
+ event.AppendFormat("; decoder %s",decoder.c_str());
+ CaptureLog(2,event.c_str());
+}
 void UpdatePlaybackUI(){
- PollEngagement();UpdatePosition();
+ PollEngagement();UpdatePosition();TracePlaybackBuffering();
  if(prefs.debugOverlay){if(!g_windowManager.GetWindow(DEBUG_WINDOW))g_windowManager.Add(new DebugDialog());CGUIDialog* debug=(CGUIDialog*)g_windowManager.GetWindow(DEBUG_WINDOW);if(!debug->IsDialogRunning())debug->Show();}else{CGUIDialog* debug=(CGUIDialog*)g_windowManager.GetWindow(DEBUG_WINDOW);if(debug)debug->Close(true);}
  if(musicOpen&&active&&playing.type=="Audio"&&!changing){musicOpen=false;if(!g_windowManager.GetWindow(MUSIC_WINDOW))g_windowManager.Add(new MusicWindow());g_windowManager.ActivateWindow(MUSIC_WINDOW);}
  bool paused=active&&!busy&&!changing&&g_application.IsPaused()&&g_application.m_pPlayer&&!g_application.m_pPlayer->IsBuffering();
@@ -423,8 +524,8 @@ void CGUIWindowHome::Mode(const char* mode,int focus){if(std::string(mode)!="sea
 void CGUIWindowHome::OnInitWindow(){
  CGUIWindow::OnInitWindow();
  if(!m_started){
-  m_started=true;YT360Native::Initialize();prefs.Load();
-  JF360::CaptureLog(2,"YouTube360 0.7.0 started; direct HTTPS with bundled CA loader");
+  m_started=true;YT360Native::Initialize();prefs.Load();YT360::InitializeUpdates();
+  JF360::CaptureLog(2,"YouTube360 " YT360_VERSION " started with verified HTTPS");
   JF360::CaptureLog(2,curl_version());
   SetProperty("jf.homeerror","");SetProperty("jf.homeloading",true);
   Mode("home",101);startupPending=true;startupAt=GetTickCount();
@@ -565,12 +666,13 @@ bool CGUIWindowHome::OnAction(const CAction& action){
 }
 bool CGUIWindowHome::OnMessage(CGUIMessage& msg){if(msg.GetMessage()==GUI_MSG_CLICKED){if(JF360::IsBusy())return true;int id=msg.GetSenderId();if(id==651){ChannelSubscriptionClick();return true;}if((id>=600&&id<=612)||(id>=620&&id<=623)||id==650||id==1510){if(msg.GetParam1()==ACTION_SELECT_ITEM)Choose(id);return true;}if(YT360::Keyboard::Key(id)){keyboardFocus=id;SearchKey(YT360::Keyboard::Key(id));return true;}if(id==1680||id==1681){SearchKind(id==1680?"videos":"channels");return true;}if(id>=1750&&id<=1753){const char* paths[]={"history","playlists","liked","subscriptions"};if(id>1750&&GetProperty("jf.googleconnected")!="true")Connect();else Browse(std::string("jellyfin://")+paths[id-1750]+"/");return true;}if(id==1760){Connect();return true;}if(id==1640){SearchKey(' ');return true;}if(id==1641){SearchKey(8);return true;}if(id==1642){SubmitSearch();return true;}if(id==1520){Browse("jellyfin://movies/");return true;}if(id==1521){Browse("jellyfin://shows/");return true;}
  if(id==1201||id==1202){if(hero.id.empty()||hero.type=="CollectionFolder"||hero.type=="Folder"){Browse(hero.path);return true;}m_history.push_back("jellyfin://home/");if(id==1202||hero.type=="Series"){Details(hero.id);return true;}Detail item;if(ReadDetail(hero.id,item))Play(item,item.resume,prefs.quality,-1);return true;}
- if(id==1101){std::string category=GetProperty("jf.homecategory").c_str();Home(category=="all"?"":category);return true;}if(id==1102){YT360Native::TestConnection();return true;}if(id==1103){Settings();return true;}if(id==1004){YT360Native::SignOut();Connect(false);return true;}if(id==1420){ExitApp();return true;}if(id>=1700&&id<=1704){const char* terms[]={"","music","gaming","news","live"};Home(terms[id-1700]);return true;}if(id==1419){YT360Native::TestConnection();return true;}if(id==1417){YT360Native::SponsorSettings();return true;}if(id==1418){YT360Native::SignOut();Connect(false);return true;}if(id==1324){if(YT360::ChannelID(detail.channelId))Browse("jellyfin://channel/"+detail.channelId+"/");return true;}if(id==1323){Browse("jellyfin://suggestions/"+detail.id+"/");return true;}if(id==1416){std::vector<std::string> names;const char* labels[]={"White","YouTube red","Purple","Green","Orange","Red"};const char* colors[]={"ffffffff","ffff0033","ffaa5cc3","ff43d69a","ffffa640","ffe50914"};for(int n=0;n<6;n++)names.push_back(labels[n]);int n=Select("Selector color",names);if(n>=0&&n<6){prefs.selector=colors[n];prefs.Save();}return true;}if(id==1410){ImportAsset(false);return true;}if(id==1411){ImportAsset(true);return true;}if(id==1412){ImportAsset(false,true);return true;}if(id==1413){prefs.loadingStatus=!prefs.loadingStatus;prefs.Save();return true;}if(id==1414){prefs.debugOverlay=!prefs.debugOverlay;prefs.Save();return true;}if(id==1415){prefs.introEnabled=!prefs.introEnabled;prefs.Save();return true;}
+ if(id==1101){std::string category=GetProperty("jf.homecategory").c_str();Home(category=="all"?"":category);return true;}if(id==1102){YT360Native::TestConnection();return true;}if(id==1103){Settings();return true;}if(id==1004){YT360Native::SignOut();Connect(false);return true;}if(id==1420){ExitApp();return true;}if(id==1421){AppUpdates();return true;}if(id>=1700&&id<=1704){const char* terms[]={"","music","gaming","news","live"};Home(terms[id-1700]);return true;}if(id==1419){YT360Native::TestConnection();return true;}if(id==1417){YT360Native::SponsorSettings();return true;}if(id==1418){YT360Native::SignOut();Connect(false);return true;}if(id==1324){if(YT360::ChannelID(detail.channelId))Browse("jellyfin://channel/"+detail.channelId+"/");return true;}if(id==1323){Browse("jellyfin://suggestions/"+detail.id+"/");return true;}if(id==1416){std::vector<std::string> names;const char* labels[]={"White","YouTube red","Purple","Green","Orange","Red"};const char* colors[]={"ffffffff","ffff0033","ffaa5cc3","ff43d69a","ffffa640","ffe50914"};for(int n=0;n<6;n++)names.push_back(labels[n]);int n=Select("Selector color",names);if(n>=0&&n<6){prefs.selector=colors[n];prefs.Save();}return true;}if(id==1410){ImportAsset(false);return true;}if(id==1411){ImportAsset(true);return true;}if(id==1412){ImportAsset(false,true);return true;}if(id==1413){prefs.loadingStatus=!prefs.loadingStatus;prefs.Save();return true;}if(id==1414){prefs.debugOverlay=!prefs.debugOverlay;prefs.Save();return true;}if(id==1415){prefs.introEnabled=!prefs.introEnabled;prefs.Save();return true;}
  if(id==1408){std::vector<std::string> labels;labels.push_back("After 5 minutes paused");labels.push_back("After 10 minutes paused");labels.push_back("Off");int n=Select("Paused artwork screensaver",labels);if(n>=0&&n<3){prefs.pauseMinutes=n==0?5:n==1?10:0;prefs.Save();pausedIdle.Input(GetTickCount());}return true;}if(id==1409){CaptionStyle();return true;}
- if(id==101){Home();return true;}if(id==102){Search();return true;}if(id==103){std::string xml,error;YT360Native::Dispatch("youtube360://client/v1/auth/status",xml,error);if(xml.find("<status>authorized</status>")!=std::string::npos)Browse("jellyfin://subscriptions/");else Connect();return true;}if(id==106){Connect();return true;}if(id==104){Settings();return true;}if(id==1003){YT360Native::ConfigureGoogle();return true;}if(id==105){Library();return true;}if(id==1001){YT360Native::CancelSignIn();StartHome();return true;}if(id==1002){YT360Native::SignIn();return true;}if(id==1005){YT360Native::CancelSignIn();return true;}if(id==1301){if(detail.type=="Series")Browse("jellyfin://folder/"+detail.id+"/");else Play(detail,detail.resume,prefs.quality,playSubtitle);return true;}if(id==1302){Play(detail,0,prefs.quality,playSubtitle);return true;}if(id==1401){std::vector<std::string> names;const char* a[]={"YouTube red","Purple","Green","Orange","Red","White"};const char* colors[]={"ffff0033","ffaa5cc3","ff43d69a","ffffa640","ffe50914","fff4f4f7"};for(int n=0;n<6;n++)names.push_back(a[n]);int n=Select("Accent color",names);if(n>=0&&n<6){prefs.accent=colors[n];prefs.Save();}return true;}if(id==1402){Quality(false);return true;}if(id==1407){JF360::NoticeUI("Add PNG images inside the app's theme folder.","background.png, fallback-wide.png, fallback-poster.png; optional startup.wav, transition.wav, intro.gif.");return true;}if(id==1404){JF360::CaptureLog(2,"Diagnostic log requested from settings");if(!CopyFileA("D:\\youtube360.log","D:\\youtube360-debug.log",FALSE)){JF360::NoticeUI("Could not export the log.","Check the app folder is writable.");return true;}JF360::NoticeUI("Debug log saved beside default.xex.","Upload youtube360-debug.log from your USB or app folder.");return true;}if(id==1405){YT360Native::ConfigureGoogle();return true;}if(id==1406){Connect();return true;}}
+ if(id==101){Home();return true;}if(id==102){Search();return true;}if(id==103){std::string xml,error;YT360Native::Dispatch("youtube360://client/v1/auth/status",xml,error);if(xml.find("<status>authorized</status>")!=std::string::npos)Browse("jellyfin://subscriptions/");else Connect();return true;}if(id==106){Connect();return true;}if(id==104){Settings();return true;}if(id==1003){YT360Native::ConfigureGoogle();return true;}if(id==105){Library();return true;}if(id==1001){YT360Native::CancelSignIn();StartHome();return true;}if(id==1002){if(GetProperty("jf.googleconfigured")=="true")YT360Native::SignIn();else YT360Native::ConfigureGoogle();return true;}if(id==1005){YT360Native::CancelSignIn();return true;}if(id==1301){if(detail.type=="Series")Browse("jellyfin://folder/"+detail.id+"/");else Play(detail,detail.resume,prefs.quality,playSubtitle);return true;}if(id==1302){Play(detail,0,prefs.quality,playSubtitle);return true;}if(id==1401){std::vector<std::string> names;const char* a[]={"YouTube red","Purple","Green","Orange","Red","White"};const char* colors[]={"ffff0033","ffaa5cc3","ff43d69a","ffffa640","ffe50914","fff4f4f7"};for(int n=0;n<6;n++)names.push_back(a[n]);int n=Select("Accent color",names);if(n>=0&&n<6){prefs.accent=colors[n];prefs.Save();}return true;}if(id==1402){Quality(false);return true;}if(id==1407){JF360::NoticeUI("Add PNG images inside the app's theme folder.","background.png, fallback-wide.png, fallback-poster.png; optional startup.wav, transition.wav, intro.gif.");return true;}if(id==1404){JF360::CaptureLog(2,"Diagnostic log requested from settings");if(!CopyFileA("D:\\youtube360.log","D:\\youtube360-debug.log",FALSE)){JF360::NoticeUI("Could not export the log.","Check the app folder is writable.");return true;}JF360::NoticeUI("Debug log saved beside default.xex.","Upload youtube360-debug.log from your USB or app folder.");return true;}if(id==1405){YT360Native::ConfigureGoogle();return true;}if(id==1406){Connect();return true;}}
  if(msg.GetMessage()==GUI_MSG_WINDOW_INIT){bool r=CGUIWindow::OnMessage(msg);if(!msg.GetStringParam().IsEmpty())Browse(msg.GetStringParam().c_str());return r;}return CGUIWindow::OnMessage(msg);}
 void CGUIWindowHome::FrameMove(){
  CGUIWindow::FrameMove();if(JF360::IsBusy())return;
+ if(m_mode=="settings")SetProperty("jf.updateStatus",YT360::GetUpdateView().status.c_str());
  if(startupPending&&((g_application.getNetwork().IsAvailable()&&GetTickCount()-startupAt>600)||GetTickCount()-startupAt>10000)){startupPending=false;Home();return;}
  int id=GetFocusedControlID();bool rail=id>=101&&id<=106;SetProperty("jf.rail",rail);
  for(int n=101;n<=106;n++){CGUIControl* c=const_cast<CGUIControl*>(GetControl(n));if(c)c->SetWidth(rail?224.0f:52.0f);}

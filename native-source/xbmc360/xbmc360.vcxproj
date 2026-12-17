@@ -122,7 +122,7 @@
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <PreprocessorDefinitions>_DEBUG;_XBOX;__STDC_CONSTANT_MACROS;HAS_UPNP;HAS_WEB_SERVER;CURL_STATICLIB;_ITERATOR_DEBUG_LEVEL=0;_HAS_ITERATOR_DEBUGGING=0;HAS_PYTHON;Py_NO_ENABLE_SHARED</PreprocessorDefinitions>
       <CallAttributedProfiling>Callcap</CallAttributedProfiling>
-      <AdditionalIncludeDirectories>..\libraries\libPython\Include;..\libraries\libPython\PC;..\libraries\libPython\xbox360;..\libraries\libid3tag\include;..\libraries\libjpeg\include;..\xbmc360\;..\libraries\freetype\freetype\include;..\libraries\ffmpeg\;..\libraries\ffmpeg\vcproj\external\include;..\sources\360MilkDrop2;..\sources\PAPlayer\libFlac\include;..\sources\PAPlayer\libmad\include;..\libraries\libUPnP\Neptune\Source\Core;..\libraries\libUPnP\Platinum\Source\Core;..\libraries\libUPnP\Platinum\Source\Platinum;..\libraries\libUPnP\Platinum\Source\Devices\MediaServer;..\libraries\libUPnP\Platinum\Source\Devices\MediaRenderer;..\libraries\libUPnP\Platinum\Source\Devices\MediaConnect;..\libraries\libUPnP\Neptune\Source\System\Xbox;..\libraries\libUPnP\Neptune\Source\System\Win32;..\libraries\libcurl\include;..\libraries\libsmb2;..\libraries\libsmb2\include;..\libraries\sqlite3\include;..\libraries\sqlite3\include\wrapper;..\libraries\libiconv\include;..\libraries\libmicrohttpd\compat;..\xbmc360\compat;..\libraries\ffmpeg\vcproj\external\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\libraries\libPython\Include;..\libraries\libPython\PC;..\libraries\libPython\xbox360;..\libraries\libid3tag\include;..\libraries\libjpeg\include;..\xbmc360\;..\libraries\freetype\freetype\include;..\libraries\ffmpeg\;..\libraries\ffmpeg\vcproj\external\include;..\sources\360MilkDrop2;..\sources\PAPlayer\libFlac\include;..\sources\PAPlayer\libmad\include;..\libraries\libUPnP\Neptune\Source\Core;..\libraries\libUPnP\Platinum\Source\Core;..\libraries\libUPnP\Platinum\Source\Platinum;..\libraries\libUPnP\Platinum\Source\Devices\MediaServer;..\libraries\libUPnP\Platinum\Source\Devices\MediaRenderer;..\libraries\libUPnP\Platinum\Source\Devices\MediaConnect;..\libraries\libUPnP\Neptune\Source\System\Xbox;..\libraries\libUPnP\Neptune\Source\System\Win32;..\libraries\libcurl\include;..\libraries\libsmb2;..\libraries\libsmb2\include;..\libraries\sqlite3\include;..\libraries\sqlite3\include\wrapper;..\libraries\libiconv\include;..\libraries\libmicrohttpd\compat;..\xbmc360\compat;..\libraries\libcurl\mbedTLS\include;..\libraries\ffmpeg\vcproj\external\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>/EHa %(AdditionalOptions)</AdditionalOptions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <CompileAs>CompileAsCpp</CompileAs>
@@ -259,7 +259,7 @@
       <BufferSecurityCheck>false</BufferSecurityCheck>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <PreprocessorDefinitions>NDEBUG;_XBOX;__STDC_CONSTANT_MACROS;HAS_UPNP;HAS_WEB_SERVER;CURL_STATICLIB;HAS_PYTHON;Py_NO_ENABLE_SHARED</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>..\libraries\libPython\Include;..\libraries\libPython\PC;..\libraries\libPython\xbox360;..\libraries\libid3tag\include;..\libraries\libjpeg\include;..\xbmc360\;..\libraries\freetype\freetype\include;..\libraries\ffmpeg\;..\libraries\ffmpeg\vcproj\external\include;..\sources\360MilkDrop2;..\sources\PAPlayer\libFlac\include;..\sources\PAPlayer\libmad\include;..\libraries\libUPnP\Neptune\Source\Core;..\libraries\libUPnP\Platinum\Source\Core;..\libraries\libUPnP\Platinum\Source\Platinum;..\libraries\libUPnP\Platinum\Source\Devices\MediaServer;..\libraries\libUPnP\Platinum\Source\Devices\MediaRenderer;..\libraries\libUPnP\Platinum\Source\Devices\MediaConnect;..\libraries\libUPnP\Neptune\Source\System\Xbox;..\libraries\libUPnP\Neptune\Source\System\Win32;..\libraries\libcurl\include;..\libraries\libsmb2;..\libraries\libsmb2\include;..\libraries\sqlite3\include;..\libraries\sqlite3\include\wrapper;..\libraries\libiconv\include;..\libraries\libmicrohttpd\compat;..\xbmc360\compat;..\libraries\ffmpeg\vcproj\external\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\libraries\libPython\Include;..\libraries\libPython\PC;..\libraries\libPython\xbox360;..\libraries\libid3tag\include;..\libraries\libjpeg\include;..\xbmc360\;..\libraries\freetype\freetype\include;..\libraries\ffmpeg\;..\libraries\ffmpeg\vcproj\external\include;..\sources\360MilkDrop2;..\sources\PAPlayer\libFlac\include;..\sources\PAPlayer\libmad\include;..\libraries\libUPnP\Neptune\Source\Core;..\libraries\libUPnP\Platinum\Source\Core;..\libraries\libUPnP\Platinum\Source\Platinum;..\libraries\libUPnP\Platinum\Source\Devices\MediaServer;..\libraries\libUPnP\Platinum\Source\Devices\MediaRenderer;..\libraries\libUPnP\Platinum\Source\Devices\MediaConnect;..\libraries\libUPnP\Neptune\Source\System\Xbox;..\libraries\libUPnP\Neptune\Source\System\Win32;..\libraries\libcurl\include;..\libraries\libsmb2;..\libraries\libsmb2\include;..\libraries\sqlite3\include;..\libraries\sqlite3\include\wrapper;..\libraries\libiconv\include;..\libraries\libmicrohttpd\compat;..\xbmc360\compat;..\libraries\libcurl\mbedTLS\include;..\libraries\ffmpeg\vcproj\external\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <InlineAssemblyOptimization>true</InlineAssemblyOptimization>
       <PreschedulingOptimization>true</PreschedulingOptimization>
@@ -1108,4 +1108,23 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
-<ItemGroup><ClCompile Include="jellyfin360\Protocol.cpp" /><ClCompile Include="jellyfin360\JellyfinDirectory.cpp" /><ClInclude Include="jellyfin360\Protocol.h" /><ClInclude Include="jellyfin360\JellyfinDirectory.h" /></ItemGroup><ItemGroup><ClCompile Include="youtube360\YouTubeClient.cpp" /><ClCompile Include="youtube360\YouTubeNative.cpp" /></ItemGroup><ItemGroup><ClCompile Include="youtube360\PlayerSource.cpp" /><ClCompile Include="youtube360\PlayerScript.cpp" /><ClCompile Include="youtube360\DuktapeRuntime.cpp"><AdditionalOptions>/O1 /Ob0</AdditionalOptions></ClCompile></ItemGroup></Project>
+<ItemGroup><ClCompile Include="jellyfin360\Protocol.cpp" /><ClCompile Include="jellyfin360\JellyfinDirectory.cpp" /><ClInclude Include="jellyfin360\Protocol.h" /><ClInclude Include="jellyfin360\JellyfinDirectory.h" /></ItemGroup><ItemGroup><ClCompile Include="youtube360\YouTubeClient.cpp" /><ClCompile Include="youtube360\YouTubeNative.cpp" /></ItemGroup><ItemGroup><ClCompile Include="youtube360\PlayerSource.cpp" /><ClCompile Include="youtube360\PlayerScript.cpp" /><ClCompile Include="youtube360\DuktapeRuntime.cpp"><AdditionalOptions>/O1 /Ob0</AdditionalOptions></ClCompile></ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="youtube360\updates\UpdateCore.cpp" />
+    <ClCompile Include="youtube360\updates\UpdateEngine.cpp">
+      <AdditionalIncludeDirectories>..\libraries\libcurl\mbedTLS\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="youtube360\updates\UpdateFiles.cpp">
+      <AdditionalIncludeDirectories>..\libraries\libcurl\mbedTLS\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="youtube360\updates\UpdateHttp.cpp">
+      <AdditionalIncludeDirectories>..\libraries\libcurl\mbedTLS\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="youtube360\updates\UpdateNative.cpp">
+      <AdditionalIncludeDirectories>..\libraries\libcurl\mbedTLS\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ClCompile Include="youtube360\updates\UpdatePackage.cpp">
+      <AdditionalIncludeDirectories>..\libraries\libcurl\mbedTLS\include;..\libraries\ffmpeg\vcproj\external\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemGroup>
+</Project>

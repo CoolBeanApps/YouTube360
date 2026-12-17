@@ -39,6 +39,7 @@
 #include "PlayListPlayer.h"
 #include "guilib\GUITextureD3D.h"
 #include "cores\FFmpegThreading.h"
+#include "youtube360/updates/UpdateNative.h"
 
 // Window includes
 #include "guilib\windows\GUIWindowHome.h"
@@ -101,6 +102,8 @@ CApplication::~CApplication()
 
 bool CApplication::Create()
 {
+	YT360::UpdateBootRecovery();
+
 	// Needed to decode multithreaded
 	ffmpeg_threading_init();
 
@@ -188,6 +191,10 @@ bool CApplication::Create()
 		CLog::Log(LOGERROR, "Unable to initialize XAudio2!");
 
 	CLog::Log(LOGNOTICE, "Load settings...");	
+	if(!XFILE::CFile::Exists("D:\\settings.xml"))
+		::CopyFileA("D:\\system\\youtube360\\initial-settings.xml", "D:\\settings.xml", TRUE);
+	if(!XFILE::CFile::Exists("D:\\sources.xml"))
+		::CopyFileA("D:\\system\\youtube360\\initial-sources.xml", "D:\\sources.xml", TRUE);
 	if(!g_settings.Load())
 		FatalErrorHandler(true);
 
@@ -662,6 +669,7 @@ void CApplication::Process()
 // We get called every 500ms
 void CApplication::ProcessSlow()
 {
+	YT360::PollUpdates(!IsPlaying() && !JF360::IsBusy());
 	JF360::PollPlayback(IsPlaying() ? m_itemCurrentFile->GetPath().c_str() : "", GetTime(), IsPlaying(), m_pPlayer && m_pPlayer->IsPaused());
     JF360::CheckPlaybackError();
     JF360::UpdatePlaybackUI();
@@ -2401,6 +2409,7 @@ void CApplication::Cleanup()
 
 void CApplication::Stop()
 {
+	YT360::StopUpdates();
 	try
 	{
 		CLog::Log(LOGNOTICE, "Storing total System Uptime");

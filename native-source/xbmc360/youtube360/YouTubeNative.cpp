@@ -158,7 +158,7 @@ bool PollLogin(){
   if(start){
    authStarting=false;Property("jf.authstarting","0");const TiXmlElement* root=d.RootElement();std::string code=Text(root,"code"),url=Text(root,"url");
    MakeQR(Text(root,"qr").empty()?url:Text(root,"qr"));Property("jf.authpending","1");Property("jf.authcode",code);Property("jf.authurl",url);Property("jf.signinlabel","Waiting for approval");
-   Property("jf.accountnotice",Text(root,"complete")=="true"?"Scan the QR code with your phone and approve Google sign-in.":"Scan the QR code, enter the code shown below, and approve on your phone.");
+   Property("jf.accountnotice",Text(root,"complete")=="true"?"Scan the QR code with your phone and approve Google sign-in.":"Scan the QR code or open the address on your phone. Enter the confirmation code and approve.");
    int interval=atoi(Text(root,"interval").c_str());if(interval<1||interval>300)interval=5;pollAt=GetTickCount()+interval*1000;
    int expires=atoi(Text(root,"expires").c_str());authExpires=GetTickCount()+(std::max)(1,(std::min)(86400,expires))*1000;
    if(qrPath.empty())Property("jf.accountnotice","Open the displayed Google address on your phone and enter the code. The QR image could not be saved.");
@@ -180,7 +180,7 @@ void RefreshAccount(){
  if(!Dispatch("youtube360://client/v1/auth/status",xml,error)){Property("jf.accountnotice",error);return;}
  doc.Parse(xml.c_str());bool configured=Text(doc.RootElement(),"configured")=="true",connected=Text(doc.RootElement(),"status")=="authorized";
  Property("jf.googleconfigured",configured?"true":"false");Property("jf.googleconnected",connected?"true":"false");
- if(!pending){Property("jf.authcode","");Property("jf.authurl","");Property("jf.signinlabel",connected?"Reconnect account":"Sign in");Property("jf.accountnotice",connected?"Your Google account is connected.":configured?"Ready to connect your Google account.":"One-time setup: import the TV OAuth JSON downloaded from Google Cloud. Then sign in by scanning the QR code.");}
+ if(!pending){Property("jf.authcode","");Property("jf.authurl","");Property("jf.signinlabel",connected?"Reconnect account":configured?"Get confirmation code":"Set up Google sign-in");Property("jf.accountnotice",connected?"Your Google account is connected.":configured?"Ready to connect your Google account.":"One-time setup: import the TV OAuth JSON downloaded from Google Cloud. Then sign in by scanning the QR code.");}
 }
 void TestConnection(){TiXmlDocument doc;std::string e;if(!JF360::Request("/v1/diagnostics",doc,e)){JF360::NoticeUI(e);return;}const TiXmlElement* r=doc.RootElement();JF360::NoticeUI("YouTube: "+Text(r,"youtube"),"Google: "+Text(r,"google")+"   SponsorBlock: "+Text(r,"sponsor")+". Details are in the debug log.");}
 void SponsorSettings(){

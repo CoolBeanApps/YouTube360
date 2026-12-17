@@ -12,6 +12,14 @@ The goal is simple: bring YouTube back to the Xbox 360 with a modernized, lightw
 
 No external servers, PC applications, or companion bridges required. Just your Xbox 360 and an internet connection.
 
+## 0.8.0 Developer Build
+
+Install the complete `YouTube360` folder the first time. After that, open **Settings → App updates → Check GitHub for updates**. The Developer channel reads GitHub prereleases. The Official channel reads stable releases. Downloads require confirmation and preserve the local account and settings. [Release packaging and updater instructions](docs/UPDATES.md)
+
+After importing your Google TV OAuth setup, open **Account → Get confirmation code**. The app shows Google's QR code, verification address and confirmation code. Complete approval on a phone or computer. [Google setup instructions](GOOGLE-SETUP.txt)
+
+For playback troubleshooting, **Settings → Preferred quality → Direct MP4** tries the single-file stream. Playback diagnostics are available from **Settings**. [Playback diagnostics details](PLAYBACK-UPDATE.md)
+
 ## Development Status
 
 **Current Stage: Alpha | Approximately 50% Complete**

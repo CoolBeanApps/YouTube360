@@ -143,8 +143,9 @@ lab(c,154,278,980,90,'Your watched videos will appear here.','fontNav','ffaaaaaa
 c=mode(controls,'connect');lab(c,154,94,650,62,'Sign in to YouTube','fontHero')
 box(c,154,178,650,68,'Connect your subscriptions, playlists, and liked videos.','fontNav')
 box(c,154,270,650,100,'$INFO[Window(Home).Property(jf.accountnotice)]','fontNav')
-lab(c,154,380,650,42,'$INFO[Window(Home).Property(jf.authurl)]','fontNav')
-lab(c,154,427,660,64,'$INFO[Window(Home).Property(jf.authcode)]','fontHero')
+lab(c,154,375,650,38,'$INFO[Window(Home).Property(jf.authurl)]','fontNav')
+lab(c,154,410,660,24,'Confirmation code','fontSmall','ffaaaaaa','!IsEmpty(Window(Home).Property(jf.authcode))')
+lab(c,154,431,660,62,'$INFO[Window(Home).Property(jf.authcode)]','fontHero')
 lab(c,154,495,690,32,'$INFO[Window(Home).Property(jf.authremaining)]','fontSmall','ffaaaaaa')
 qr=img(c,862,188,328,328,'$INFO[Window(Home).Property(jf.authqr)]','!IsEmpty(Window(Home).Property(jf.authqr))');node(qr,'aspectratio','keep')
 a=lab(c,862,530,328,35,'Scan with your phone','fontSmall','ffaaaaaa','!IsEmpty(Window(Home).Property(jf.authqr))');node(a,'align','center')
@@ -169,10 +170,10 @@ credits=ctl(c,'textbox',150,584,862,54,1321);node(credits,'label','$INFO[Window(
 btn(c,1322,150,646,266,44,'Channel information',101,1301,1301,1322)
 
 c=mode(controls,'settings');lab(c,144,36,900,54,'Settings','fontHomeTitle')
-options=[(1401,'Accent color'),(1416,'Selector color'),(1402,'Preferred quality'),(1417,'SponsorBlock'),(1405,'Google app configuration'),(1406,'Account'),(1414,'$INFO[Window(Home).Property(jf.debugSetting)]'),(1404,'Save debug log'),(1418,'Sign out'),(1407,'Custom theme images'),(1419,'Test connection'),(1420,'Exit app')]
+options=[(1401,'Accent color'),(1416,'Selector color'),(1402,'Preferred quality'),(1417,'SponsorBlock'),(1405,'Google app configuration'),(1406,'Account'),(1414,'$INFO[Window(Home).Property(jf.debugSetting)]'),(1404,'Save debug log'),(1418,'Sign out'),(1407,'Custom theme images'),(1419,'Test connection'),(1421,'App updates'),(1420,'Exit app')]
 for i,(id,title) in enumerate(options):
- row,col=divmod(i,2);btn(c,id,144+col*536,130+row*82,506,58,title,104 if not col else options[i-1][0],options[i+1][0] if not col and i+1<len(options) else 104,options[i-2][0] if i>=2 else 104,options[i+2][0] if i+2<len(options) else id)
-lab(c,150,658,980,28,'Unofficial Xbox 360 client. SponsorBlock uses community timestamps.','fontSmall','ff888888')
+ row,col=divmod(i,2);btn(c,id,144+col*536,130+row*76,506,54,title,104 if not col else options[i-1][0],options[i+1][0] if not col and i+1<len(options) else 104,options[i-2][0] if i>=2 else 104,options[i+2][0] if i+2<len(options) else id)
+lab(c,150,658,980,28,'$INFO[Window(Home).Property(jf.updateStatus)]','fontSmall','ff888888')
 
 # The navigation rail overlays content as it expands, matching the TV app pattern.
 img(controls,0,0,104,720,'yt-background.png')

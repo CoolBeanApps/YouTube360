@@ -40,6 +40,50 @@ int main(){
  Check(hdClient.Handle("/v1/list.xml?path="+Encode("jellyfin://search/test/"),xml,e),"cache metadata before adaptive preparation");
  Check(hdClient.Handle("/v1/prepare.xml?id=jNQXAC9IVRw&quality=1080p",xml,e)&&xml.find("<height>1080</height>")!=std::string::npos&&xml.find("<audio>https://r1.googlevideo.com/audio</audio>")!=std::string::npos,"pass the verified pair to the native player");
  int mediaProbes=0;for(size_t n=0;n<hdTransport.requests.size();n++)if(MediaURL(hdTransport.requests[n].url))mediaProbes++;Check(mediaProbes==2,"probe both elementary streams before playback");
+ V directPlayer=hd;
+ picojson::object& directResponse=directPlayer.get<picojson::object>();
+ directResponse["videoDetails"]=v.get<picojson::object>()["videoDetails"];
+ picojson::object& directStreams=directResponse["streamingData"].get<picojson::object>();
+ directStreams["formats"].get<picojson::array>()[0].get<picojson::object>()["height"]=V(360.0);
+ directStreams["serverAbrStreamingUrl"]=V("https://r1.googlevideo.com/sabr");
+ const std::string directRoute="/v1/prepare.xml?id=jNQXAC9IVRw&quality=direct-mp4";
+ Fake directTransport;
+ directTransport.player=directPlayer.serialize();
+ Memory directStore;
+ Client directClient(directTransport,directStore);
+ Check(directClient.Handle(directRoute,xml,e),"prepare an advertised combined MP4");
+ Check(xml.find("<height>360</height>")!=std::string::npos&&
+       xml.find("<audio></audio>")!=std::string::npos,"pass one combined stream to the player");
+ Check(directClient.Segments().size()==1,"load SponsorBlock for Direct MP4");
+ mediaProbes=0;
+ for(size_t n=0;n<directTransport.requests.size();++n){
+  const Request& request=directTransport.requests[n];
+  if(!MediaURL(request.url))continue;
+  ++mediaProbes;
+  Check(request.url=="https://r1.googlevideo.com/combined","probe only the combined media URL");
+ }
+ Check(mediaProbes==1,"make exactly one media probe in Direct MP4 mode");
+
+ directStreams["formats"].get<picojson::array>().clear();
+ directStreams["adaptiveFormats"].get<picojson::array>()[0].get<picojson::object>()["height"]=V(360.0);
+ Check(SelectPlayback(directPlayer,selected,e,360)&&!selected.audio.empty(),"the fixture offers a split 360p stream");
+ Fake adaptiveOnlyTransport;
+ adaptiveOnlyTransport.player=directPlayer.serialize();
+ Memory adaptiveOnlyStore;
+ Client adaptiveOnlyClient(adaptiveOnlyTransport,adaptiveOnlyStore);
+ Check(!adaptiveOnlyClient.Handle(directRoute,xml,e)&&xml.empty()&&
+       e.find("no direct H.264/AAC MP4 up to 360p")!=std::string::npos,
+       "report an unavailable combined stream without falling back to adaptive playback");
+ Check(adaptiveOnlyTransport.requests.size()==1,"no fallback requests when a combined MP4 is unavailable");
+
+ Fake directDenied;
+ directDenied.player=directTransport.player;
+ directDenied.probeStatus=403;
+ Memory directDeniedStore;
+ Client deniedDirectClient(directDenied,directDeniedStore);
+ Check(!deniedDirectClient.Handle(directRoute,xml,e)&&xml.empty()&&e.find("HTTP 403")!=std::string::npos,
+       "surface a rejected combined stream");
+ Check(directDenied.requests.size()==2,"stop after a rejected Direct MP4 media probe");
  Fake rejectedAudio;rejectedAudio.player=adaptiveJSON;rejectedAudio.probeRejectMatch="/audio";Memory rejectedAudioStore;Client audioFallback(rejectedAudio,rejectedAudioStore);
  Check(audioFallback.Handle("/v1/list.xml?path="+Encode("jellyfin://search/test/"),xml,e),"cache fallback fixture metadata");
  Check(audioFallback.Handle("/v1/prepare.xml?id=jNQXAC9IVRw&quality=original",xml,e)&&xml.find("<height>720</height>")!=std::string::npos&&xml.find("<audio></audio>")!=std::string::npos,"failed adaptive audio falls back to the combined stream");

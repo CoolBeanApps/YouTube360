@@ -46,7 +46,7 @@ bool SelectStream(const V& p,std::string& url,std::string& error,int maxHeight){
  error="No directly playable H.264/AAC MP4 was offered. A compatible AVC/AAC stream URL is required; protected or unavailable formats cannot be opened.";return false;
 }
 
-bool SelectPlayback(const V& p,StreamChoice& choice,std::string& error,int maxHeight){
+bool SelectPlayback(const V& p,StreamChoice& choice,std::string& error,int maxHeight,bool combinedOnly){
  choice=StreamChoice();std::string progressive;
  bool muxed=SelectStream(p,progressive,error,maxHeight);
  if(S(Get(p,"playabilityStatus"),"status")!="OK")return false;
@@ -55,6 +55,7 @@ bool SelectPlayback(const V& p,StreamChoice& choice,std::string& error,int maxHe
   choice.video=progressive;
   if(formats.is<A>())for(size_t i=0;i<formats.get<A>().size();i++)if(S(formats.get<A>()[i],"url")==progressive){choice.height=(int)N(formats.get<A>()[i],"height");choice.fps=(int)N(formats.get<A>()[i],"fps");}
  }
+ if(combinedOnly)return muxed;
 
  const V& adaptive=Get(data,"adaptiveFormats");std::string audio;double audioRate=-1;
  if(adaptive.is<A>())for(size_t i=0;i<adaptive.get<A>().size();i++){
@@ -333,12 +334,15 @@ bool Client::Detail(const std::string& id,Video& video,V* player,std::string& e)
  }
  Remember(v);video=m_videos[id];e.clear();return true;
 }
-bool Client::Prepare(const std::string& id,int maxHeight,std::string& xml,std::string& e,int minimumHeight,bool preferHD,double startSeconds){
+bool Client::Prepare(const std::string& id,int maxHeight,std::string& xml,std::string& e,
+                     int minimumHeight,bool preferHD,double startSeconds,bool combinedOnly){
  struct ScriptReset {PlayerScript* script;ScriptReset(PlayerScript* p):script(p){}~ScriptReset(){if(script)script->Reset();}} resetScript(m_script);
  delete m_sabrReady;m_sabrReady=0;
  std::string firstFailure,lowAgent,explanation;V p;Video video;StreamChoice selected,low;
  if(!Detail(id,video,0,e)){m_lastPlayback=e;return false;}
- for(int profile=0;profile<2;profile++){
+ if(combinedOnly)m_http.Trace("Playback mode: Direct MP4 (up to "+Num(maxHeight)+"p).");
+ const int profileCount=combinedOnly?1:2;
+ for(int profile=0;profile<profileCount;profile++){
   if(!Player(id,p,e,profile)){if(firstFailure.empty())firstFailure=e;break;}
   if(S(Get(p,"playabilityStatus"),"status")!="OK"){e=S(Get(p,"playabilityStatus"),"reason");if(firstFailure.empty())firstFailure=e;break;}
   int offered=0,direct=0,ciphered=0,aac=0,accessibleHD=0;const char* types[]={"formats","adaptiveFormats"};
@@ -346,14 +350,25 @@ bool Client::Prepare(const std::string& id,int maxHeight,std::string& xml,std::s
   explanation="AVC offered up to "+Num(offered)+"p; direct="+Num(direct)+" ciphered="+Num(ciphered)+" AAC-LC="+Num(aac);
   if(!S(Get(p,"streamingData"),"serverAbrStreamingUrl").empty())explanation+="; SABR offered";
   m_http.Trace(explanation);
-  std::string decoderError;if(!ResolveStreams(id,p,maxHeight,decoderError)&&!decoderError.empty()){m_http.Trace("Player decoder: "+decoderError);explanation+="; "+decoderError;}
-  StreamChoice choice;bool directChoice=SelectPlayback(p,choice,e,maxHeight);
-  if((!directChoice||(preferHD&&choice.height<maxHeight))&&!S(Get(p,"streamingData"),"serverAbrStreamingUrl").empty()){
+  std::string decoderError;
+  if(!combinedOnly&&!ResolveStreams(id,p,maxHeight,decoderError)&&!decoderError.empty()){
+   m_http.Trace("Player decoder: "+decoderError);
+   explanation+="; "+decoderError;
+  }
+  StreamChoice choice;
+  const bool directChoice=SelectPlayback(p,choice,e,maxHeight,combinedOnly);
+  if(!combinedOnly&&(!directChoice||(preferHD&&choice.height<maxHeight))&&!S(Get(p,"streamingData"),"serverAbrStreamingUrl").empty()){
    StreamChoice sabr;std::string why;
    if(PrepareSabr(id,p,maxHeight,(std::max)(minimumHeight,choice.height+1),startSeconds,sabr,why)){selected=sabr;explanation+="; selected SABR AVC/AAC";break;}
    if(!why.empty()){m_http.Trace("SABR preparation: "+why);explanation+="; "+why;if(firstFailure.empty())firstFailure=why;}
   }
-  if(!directChoice){if(firstFailure.empty())firstFailure=decoderError.empty()?e:decoderError;continue;}
+  if(!directChoice){
+   if(firstFailure.empty()){
+    firstFailure=combinedOnly?"YouTube offered no direct H.264/AAC MP4 up to "+Num(maxHeight)+"p.":
+                              (decoderError.empty()?e:decoderError);
+   }
+   continue;
+  }
   bool verified=false,stop=false;
   for(int attempt=0;attempt<2;attempt++){
    std::vector<std::string> heads;heads.push_back("Range: bytes=0-1023");heads.push_back("User-Agent: "+m_mediaAgent);
@@ -499,8 +514,12 @@ bool Client::Handle(const std::string& route,std::string& xml,std::string& e){
  if(route.find("/v1/details.xml")==0){Video a;if(!Detail(Parameter(route,"id"),a,NULL,e))return false;xml="<details>"+Tag("id",a.id)+Tag("type","Movie")+Tag("title",a.title)+Tag("plot",a.description)+Tag("poster",a.thumb)+Tag("backdrop",a.thumb)+Tag("credits",a.channel)+Tag("channel",a.channel)+Tag("channelId",a.channelId)+Tag("duration",Num(a.duration))+Tag("runtime",Num((int)(a.duration/60)))+Tag("resume",Num(a.resume*10000000))+"<subtitles><track index=\"-1\">Off</track></subtitles></details>";return true;}
 
  if(route.find("/v1/prepare.xml")==0){
-  std::string q=Parameter(route,"quality");int maxHeight=q=="360p"?360:q=="480p"?480:(q=="1080p"||q=="original")?1080:720;
-  return Prepare(Parameter(route,"id"),maxHeight,xml,e,q=="1080p"?1080:q=="720p"?720:0,q=="original"||q=="1080p"||q=="720p",std::atof(Parameter(route,"start").c_str())/10000000.0);
+  const std::string q=Parameter(route,"quality");
+  const bool combinedOnly=q=="direct-mp4";
+  const int maxHeight=combinedOnly||q=="360p"?360:q=="480p"?480:(q=="1080p"||q=="original")?1080:720;
+  return Prepare(Parameter(route,"id"),maxHeight,xml,e,q=="1080p"?1080:q=="720p"?720:0,
+                 q=="original"||q=="1080p"||q=="720p",
+                 std::atof(Parameter(route,"start").c_str())/10000000.0,combinedOnly);
  }
  if(route.find("/v1/diagnostics")==0)return Diagnostics(xml,e);
  if(route.find("/v1/home.xml")==0){if(!Parameter(route,"category").empty())return Category(Parameter(route,"category"),xml,e);std::vector<Video> popular;std::string browseError;bool available=Popular(popular,browseError);if(!available&&m_history.empty()){e=browseError;return false;}std::vector<Video> history,resume;for(size_t i=0;i<m_history.size()&&i<24;i++){Video v=m_videos[m_history[i]];history.push_back(v);if(v.resume>5&&(v.duration<=0||v.resume<v.duration-10))resume.push_back(v);}std::string menus="<directory version=\"1\" layout=\"landscape\">";

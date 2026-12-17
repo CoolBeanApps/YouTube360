@@ -37,7 +37,8 @@ struct StreamChoice {
  std::string video,audio;int height,fps;
  StreamChoice():height(0),fps(0){}
 };
-bool SelectPlayback(const picojson::value& player,StreamChoice& choice,std::string& error,int maxHeight=720);
+bool SelectPlayback(const picojson::value& player,StreamChoice& choice,std::string& error,
+                    int maxHeight=720,bool combinedOnly=false);
 bool CheckMediaReply(const Reply& reply,std::string& error);
 std::string RedactMediaURLs(const std::string& text);
 std::vector<Segment> ParseSegments(const picojson::value& value,bool sponsors,bool intros,bool outros,double duration);
@@ -100,7 +101,8 @@ private:
  bool Suggest(const std::string& id,std::vector<Video>& videos,std::string& error);
  bool Popular(std::vector<Video>& videos,std::string& error);
  bool Player(const std::string& id,picojson::value& result,std::string& error,int profile=0);
- bool Prepare(const std::string& id,int maxHeight,std::string& xml,std::string& error,int minimumHeight=0,bool preferHD=false,double startSeconds=0);
+ bool Prepare(const std::string& id,int maxHeight,std::string& xml,std::string& error,
+              int minimumHeight=0,bool preferHD=false,double startSeconds=0,bool combinedOnly=false);
  bool PrepareSabr(const std::string& id,picojson::value& player,int maxHeight,int minimumHeight,double startSeconds,StreamChoice& choice,std::string& error);
  bool Diagnostics(std::string& xml,std::string& error);
  bool Detail(const std::string& id,Video& video,picojson::value* player,std::string& error);
